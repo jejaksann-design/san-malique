@@ -4,494 +4,193 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SAN MALIQUE | Build a Life of Faith, Freedom &amp; Purpose</title>
+  <meta name="description" content="Portable Life, Portable Income, dan Faith. E-book, mini e-course, slow living Haramain, dan catatan iman dari San Malique.">
+  <meta property="og:title" content="San Malique · Build a Life of Faith, Freedom &amp; Purpose">
+  <meta property="og:description" content="Lebih dari sepuluh tahun menjalani Portable Life, dengan income yang ikut ke mana pun aku tinggal.">
+  <meta property="og:image" content="https://www.sanmalique.com/images/perjalanan/makkah-jendela-kabah.jpg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-light: #fcfbf7;
-      --card-bg: #ffffff;
-      --text-main: #111111;
-      --text-muted: #555555;
-      --border-color: #e5e5e0;
-      --btn-green: #2d4030;
-      --accent-gold: #b58d3d;
-      --btn-gold: #a37c3f;
+    :root{
+      --brown:#6b4f3a; --brown-d:#4a3628; --ink:#2e2a27; --ink2:#3a332d;
+      --white:#ffffff; --warm:#fbf9f6; --beige:#e9dfd1; --beige2:#f3ece2;
+      --gold:#d9b77a; --gold-d:#a8741c;
+      --muted-d:#cfc6bb; --muted-l:#6f6359; --line-d:rgba(255,255,255,.12); --line-l:rgba(107,79,58,.18);
     }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;line-height:1.7;color:var(--ink);background:var(--warm)}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+    .serif{font-family:'Newsreader',serif}
+    h1,h2,h3{font-family:'Newsreader',serif;font-weight:500;line-height:1.12;letter-spacing:-.01em}
+    h2{font-size:clamp(32px,8vw,50px);margin-bottom:14px}
+    h2 em,h1 em{font-style:italic}
+    section{position:relative;padding:76px 0}
+    .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px}
+    .lead{font-size:18px;max-width:640px}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    /* tones */
+    .dark{background:linear-gradient(180deg,var(--ink) 0%,#352d27 100%);color:var(--warm)}
+    .dark .eyebrow{color:var(--gold)}
+    .dark h2 em{color:var(--gold)}
+    .dark .lead,.dark .muted{color:var(--muted-d)}
+    .light{background:linear-gradient(180deg,var(--warm) 0%,var(--beige2) 100%)}
+    .beige{background:linear-gradient(180deg,var(--beige2) 0%,var(--beige) 100%)}
+    .light .eyebrow,.beige .eyebrow{color:var(--brown)}
+    .light h2 em,.beige h2 em{color:var(--brown)}
+    .light .lead,.beige .lead,.light .muted,.beige .muted{color:var(--muted-l)}
+    .grain:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-    body {
-      background-color: var(--bg-light);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.6;
-    }
+    /* nav */
+    header{position:sticky;top:0;z-index:30;background:rgba(46,42,39,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-d)}
+    header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+    .logo{font-family:'Newsreader',serif;font-size:21px;color:var(--warm);text-decoration:none}
+    .logo span{color:var(--gold);font-style:italic}
+    nav{display:none;gap:22px}
+    nav a{color:var(--muted-d);text-decoration:none;font-size:14px;font-weight:500}
+    nav a:hover{color:var(--warm)}
+    .btn-head{font-size:13px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--gold);padding:8px 16px;border-radius:999px}
+    @media(min-width:900px){nav{display:flex}}
 
-    /* HEADER / NAVBAR */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 40px;
-      background: #fcfbf7;
-      border-bottom: 1px solid var(--border-color);
+    /* hero */
+    .hero{padding:0 0 56px;overflow:hidden}
+    .hero-photo{position:relative;height:56vh;min-height:340px;max-height:520px}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+    .hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,42,39,0) 45%,var(--ink) 100%)}
+    .hero-text{position:relative;margin-top:-64px;z-index:2}
+    .sticker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink);background:var(--beige);padding:7px 14px;border-radius:999px;transform:rotate(-2deg);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+    .hero h1{font-size:clamp(40px,11vw,74px);margin:18px 0 18px;color:var(--warm)}
+    .hero h1 em{color:var(--gold)}
+    .hero p.desc{color:var(--muted-d);font-size:17px;margin-bottom:12px;max-width:620px}
+    .pills{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 24px}
+    .pill{display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.3;padding:14px 16px;border-radius:999px;border:1.5px solid var(--line-d);color:var(--warm);background:rgba(255,255,255,.05)}
+    .pill.solid{background:var(--beige);color:var(--ink);border-color:var(--beige)}
+    .pill i{font-style:normal;font-size:13px;width:26px;height:26px;flex:0 0 26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12)}
+    .pill.solid i{background:var(--brown);color:var(--warm)}
+    .sub-form{display:flex;flex-direction:column;gap:10px;max-width:520px}
+    .sub-form input{padding:15px 22px;border-radius:999px;border:1px solid var(--line-d);background:rgba(255,255,255,.08);color:var(--warm);font:inherit;font-size:16px;outline:none;text-align:center}
+    .sub-form input::placeholder{color:var(--muted-d)}
+    .sub-form button{padding:15px 22px;border-radius:999px;border:0;background:var(--gold);color:var(--ink);font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+    .proof{font-size:14px;color:var(--muted-d);margin-top:14px}
+    .read-first{display:inline-block;margin-top:10px;color:var(--gold);font-weight:700;font-size:15px;text-decoration:none}
+    .scroll-cue{display:block;margin:30px auto 0;width:max-content;color:var(--muted-d);font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;text-align:center}
+    .scroll-cue span{display:block;font-size:18px;animation:bob 2s ease-in-out infinite}
+    @keyframes bob{50%{transform:translateY(6px)}}
+    @media(min-width:900px){
+      .hero{padding:56px 0 64px}
+      .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+      .hero-photo{order:2;height:600px;max-height:none;border-radius:28px;overflow:hidden}
+      .hero-photo:after{display:none}
+      .hero-text{margin-top:0}
+      .sub-form{flex-direction:row}
+      .sub-form input{flex:1;text-align:left}
+      .scroll-cue{grid-column:1/-1;order:3}
     }
+    @media(max-width:899px){.hero .wrap{padding:0}.hero-text{padding:0 20px}.sticker{font-size:10px;letter-spacing:1.2px;padding:7px 12px}}
 
-    .logo {
-      font-family: 'Newsreader', serif;
-      font-size: 1.6rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 500;
-    }
+    /* stats */
+    .stats-band{padding:0 0 70px}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .stat{border:1px solid var(--line-d);border-radius:22px;padding:20px 18px;background:rgba(255,255,255,.04)}
+    .stat b{display:block;font-family:'Newsreader',serif;font-weight:500;font-size:42px;line-height:1;color:var(--gold)}
+    .stat span{font-size:14px;color:var(--muted-d)}
+    @media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
 
-    nav a {
-      margin: 0 15px;
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
+    /* journey */
+    .journey{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 20px 18px;margin:28px -20px 0;scrollbar-width:none}
+    .journey::-webkit-scrollbar{display:none}
+    .stop{flex:0 0 72%;max-width:300px;scroll-snap-align:start;background:var(--white);border:1px solid var(--line-l);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(74,54,40,.08)}
+    .stop img{width:100%;aspect-ratio:4/5;object-fit:cover}
+    .stop .info{padding:14px 16px 16px}
+    .stop .n{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--brown)}
+    .stop h3{font-size:24px;margin:2px 0}
+    .stop p{font-size:14px;color:var(--muted-l);line-height:1.5}
+    .stop.text-only{display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,var(--brown) 0%,var(--brown-d) 100%);color:var(--warm);min-height:100%}
+    .stop.text-only .n,.stop.text-only p{color:var(--beige)}
+    .journey-end{font-family:'Newsreader',serif;font-style:italic;font-size:21px;color:var(--brown);margin-top:10px}
+    .hint{font-size:13px;color:var(--muted-l);margin-top:6px}
+    @media(min-width:900px){.journey{margin:28px 0 0;padding:6px 0 18px}.stop{flex-basis:240px}}
 
-    .btn-subscribe-head {
-      background: var(--btn-green);
-      color: #fff;
-      padding: 8px 20px;
-      border-radius: 20px;
-      text-decoration: none;
-      font-size: 0.85rem;
-    }
+    /* product cards */
+    .cards{display:grid;gap:16px;margin-top:30px}
+    @media(min-width:760px){.cards.two{grid-template-columns:1fr 1fr}.cards.three{grid-template-columns:repeat(3,1fr)}}
+    .card{position:relative;display:flex;flex-direction:column;text-decoration:none;border-radius:24px;overflow:hidden;transition:transform .3s}
+    .card:hover{transform:translateY(-3px)}
+    .dark .card{background:rgba(255,255,255,.05);border:1px solid var(--line-d);color:var(--warm)}
+    .light .card,.beige .card{background:var(--white);border:1px solid var(--line-l);color:var(--ink);box-shadow:0 10px 30px rgba(74,54,40,.07)}
+    .card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+    .card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+    .card h3{font-size:24px}
+    .card p{font-size:15px;line-height:1.55}
+    .dark .card p{color:var(--muted-d)}
+    .light .card p,.beige .card p{color:var(--muted-l)}
+    .price{margin-top:auto;padding-top:8px;font-weight:800;font-size:18px}
+    .price s{font-weight:500;font-size:14px;opacity:.6;margin-right:6px}
+    .dark .price{color:var(--gold)}
+    .light .price,.beige .price{color:var(--brown)}
+    .go{font-size:14px;font-weight:700}
+    .dark .go{color:var(--gold)} .light .go,.beige .go{color:var(--brown)}
+    .tag{align-self:flex-start;margin-bottom:6px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--gold);color:var(--ink);transform:rotate(3deg);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+    .tag.beige-tag{background:var(--beige);color:var(--ink)}
+    .mini-list{display:grid;gap:10px;margin-top:16px}
+    @media(min-width:760px){.mini-list{grid-template-columns:repeat(3,1fr)}}
+    .mini{display:flex;align-items:center;gap:14px;text-decoration:none;padding:12px;border-radius:18px;border:1px solid var(--line-d);background:rgba(255,255,255,.04);color:var(--warm)}
+    .mini img{width:84px;height:56px;object-fit:cover;border-radius:10px;flex:0 0 auto}
+    .mini b{display:block;font-size:15px;line-height:1.35}
+    .mini span{font-size:14px;color:var(--gold);font-weight:700}
+    .note{margin-top:18px;font-size:14px;color:var(--muted-d)}
+    .sublabel{margin-top:40px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
 
-    .container {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 40px 20px;
-    }
+    /* faith */
+    .faith{background:linear-gradient(180deg,rgba(46,42,39,.82),rgba(46,42,39,.94)),url('images/hero.jpg') center/cover no-repeat;color:var(--warm)}
+    .faith .eyebrow{color:var(--gold)} .faith h2 em{color:var(--gold)} .faith .lead{color:var(--muted-d)}
+    .faith-card{border-radius:24px;padding:24px 22px;background:rgba(255,255,255,.07);border:1px solid var(--line-d);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:10px}
+    .faith-card h3{font-size:26px}
+    .faith-card p{color:var(--muted-d);font-size:15px;line-height:1.6}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px}
+    .btn.gold{background:var(--gold);color:var(--ink)}
+    .btn.outline{border:1.5px solid var(--gold);color:var(--gold)}
+    .btn.brown{background:var(--brown);color:var(--warm)}
 
-    /* HERO NEWSLETTER */
-    .hero-newsletter {
-      position: relative;
-      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('images/hero.jpg') center/cover no-repeat;
-      color: #ffffff;
-      text-align: center;
-      padding: 100px 20px;
-      border-radius: 16px;
-      margin-bottom: 60px;
-    }
+    /* writing service */
+    .service{display:grid;gap:18px;align-items:center;background:var(--white);border:1px solid var(--line-l);border-radius:26px;padding:26px 22px;box-shadow:0 10px 30px rgba(74,54,40,.07)}
+    .service h3{font-size:28px}
+    .service p{color:var(--muted-l)}
+    @media(min-width:760px){.service{grid-template-columns:1fr auto;padding:32px 36px}}
 
-    .hero-label {
-      font-size: 0.8rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-      color: #e6c88a;
-      font-weight: 600;
-    }
+    /* catatan (kept) */
+    #catatan .section-main-title{font-family:'Newsreader',serif;font-weight:500;font-size:clamp(32px,8vw,50px);line-height:1.12;margin-bottom:10px}
+    #catatan .section-subtitle{color:var(--muted-l);margin-bottom:20px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+    .chip{font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid var(--line-l);background:var(--white);color:var(--brown);cursor:pointer}
+    .chip.active{background:var(--brown);color:var(--warm);border-color:var(--brown)}
+    .notes-list{display:grid;gap:16px}
+    @media(min-width:760px){.notes-list{grid-template-columns:1fr 1fr}}
+    .note-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--white);border:1px solid var(--line-l);border-radius:22px;overflow:hidden}
+    .note-card[hidden]{display:none}
+    .note-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+    .note-body{padding:18px}
+    .cat-tag{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--brown)}
+    .note-title{font-family:'Newsreader',serif;font-weight:500;font-size:25px;margin:4px 0 6px}
+    .note-excerpt{font-size:15px;color:var(--muted-l);line-height:1.6;margin-bottom:8px}
+    .note-more{font-size:14px;font-weight:700;color:var(--brown)}
+    .notes-foot{margin-top:18px;font-size:15px;color:var(--muted-l)}
+    .notes-foot a{color:var(--brown);font-weight:700}
 
-    .hero-title {
-      font-family: 'Newsreader', serif;
-      font-size: 3.2rem;
-      font-weight: 400;
-      line-height: 1.12;
-      max-width: 760px;
-      margin: 0 auto 22px auto;
-    }
+    footer{background:var(--warm);border-top:1px solid var(--line-l);padding:30px 0 44px;text-align:center;font-size:14px;color:var(--muted-l)}
+    footer .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin-bottom:12px}
+    footer .flinks a{color:var(--brown);text-decoration:none;font-weight:600}
+    .footer-visits{margin-top:8px;font-size:13px;opacity:.8}
 
-    .hero-subtitle {
-      font-family: 'Newsreader', serif;
-      font-style: italic;
-      font-size: 1.2rem;
-      margin-bottom: 20px;
-      opacity: 0.9;
-    }
-
-    .hero-desc {
-      max-width: 650px;
-      margin: 0 auto 30px auto;
-      font-size: 0.95rem;
-      opacity: 0.85;
-      line-height: 1.7;
-    }
-
-    .subscribe-form {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 6px;
-      border-radius: 40px;
-      border: 1px solid rgba(255,255,255,0.25);
-      background: rgba(255,255,255,0.14);
-      backdrop-filter: blur(5px);
-    }
-
-    .subscribe-form input {
-      flex: 1;
-      min-width: 0;
-      padding: 12px 8px 12px 18px;
-      border: none;
-      background: transparent;
-      color: #fff;
-      font-size: 1rem;
-      font-family: inherit;
-      outline: none;
-    }
-
-    .subscribe-form input::placeholder {
-      color: rgba(255,255,255,0.7);
-    }
-
-    .subscribe-form button {
-      flex-shrink: 0;
-      background: #f3ede3;
-      color: #1c1712;
-      border: none;
-      padding: 13px 22px;
-      border-radius: 30px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      font-family: inherit;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .footer-visits { margin-top: 8px; font-size: 0.85rem; opacity: 0.7; }
-
-    .hero-proof {
-      margin-top: 18px;
-      font-size: 0.9rem;
-      opacity: 0.75;
-    }
-
-    .hero-read-first {
-      display: inline-block;
-      margin-top: 14px;
-      color: #e6c88a;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-    }
-
-    /* HALAMAN DEPAN: hanya hero sampai pengunjung memilih explore */
-    html.landing .container > *:not(.hero-newsletter),
-    html.landing footer { display: none; }
-    html.landing body { min-height: 100svh; display: flex; flex-direction: column; }
-    html.landing .container { flex: 1; display: flex; flex-direction: column; width: 100%; padding-bottom: 40px; }
-    html.landing .hero-newsletter { flex: 1; display: flex; flex-direction: column; justify-content: center; margin-bottom: 0; }
-
-    /* TITLES */
-    .section-main-title {
-      font-family: 'Newsreader', serif;
-      font-size: 2.2rem;
-      font-weight: 500;
-      color: var(--text-main);
-      margin: 60px 0 25px 0;
-      padding-bottom: 12px;
-      border-bottom: 2px solid var(--border-color);
-    }
-
-    .section-subtitle {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-top: -15px;
-      margin-bottom: 35px;
-    }
-
-    /* GRID FOR KARYA & CATATAN REFLEKTIF */
-    .categories-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 30px;
-      margin-bottom: 60px;
-    }
-
-    .cat-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      overflow: hidden;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .cat-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-    }
-
-    .cat-card img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cat-content {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .cat-tag {
-      font-size: 0.75rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-      font-weight: 700;
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .cat-title {
-      font-family: 'Newsreader', serif;
-      font-size: 1.4rem;
-      margin-bottom: 8px;
-      color: var(--text-main);
-    }
-
-    .cat-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* THE RESOURCES - ROW LIST STYLE */
-    .resources-container {
-      display: flex;
-      flex-direction: column;
-      gap: 30px;
-      margin-bottom: 70px;
-    }
-
-    .resource-row {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 35px;
-      align-items: center;
-      padding-bottom: 30px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .resource-row:last-child {
-      border-bottom: none;
-    }
-
-    .resource-img-wrap {
-      display: block;
-      width: 100%;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-    }
-
-    .resource-img-wrap img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
-    }
-
-    .resource-row:hover .resource-img-wrap img {
-      transform: scale(1.02);
-    }
-
-    .resource-content {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .resource-num {
-      font-family: 'Newsreader', serif;
-      font-size: 1.6rem;
-      color: var(--accent-gold);
-      position: relative;
-      margin-bottom: 8px;
-      padding-bottom: 4px;
-    }
-
-    .resource-num::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 30px;
-      height: 1px;
-      background-color: var(--accent-gold);
-    }
-
-    .resource-title {
-      font-family: 'Newsreader', serif;
-      font-size: 2.1rem;
-      font-weight: 500;
-      color: var(--text-main);
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-
-    .resource-subhead {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #333;
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-
-    .resource-desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 22px;
-    }
-
-    .btn-read-more {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background-color: var(--btn-gold);
-      color: #ffffff;
-      padding: 10px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: opacity 0.2s ease;
-    }
-
-    .btn-read-more:hover {
-      opacity: 0.9;
-    }
-
-    @media (max-width: 768px) {
-      header { flex-wrap: wrap; padding: 14px 16px; gap: 10px; }
-      .logo { font-size: 1.3rem; }
-      nav { order: 3; width: 100%; display: flex; gap: 18px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
-      nav a { margin: 0; flex-shrink: 0; }
-      .btn-subscribe-head { padding: 7px 16px; }
-      .hero-title { font-size: 2.3rem; }
-      /* HP: foto hero tampil utuh di atas, teks di bawahnya */
-      .hero-newsletter { background: #17120d; padding: 0 20px 44px; overflow: hidden; margin: -40px -20px 50px; border-radius: 0; }
-      html.landing .container { padding-bottom: 0; }
-      html.landing .hero-newsletter { justify-content: flex-start; margin-bottom: 0; }
-      .hero-newsletter { padding-bottom: 32px; }
-      .hero-title { margin-bottom: 14px; }
-      .hero-desc { line-height: 1.6; margin-bottom: 22px; }
-      .hero-proof { margin-top: 14px; }
-      .hero-read-first { margin-top: 10px; }
-      .hero-newsletter::before {
-        content: '';
-        display: block;
-        margin: 0 -20px;
-        aspect-ratio: 1450 / 1085;
-        background: linear-gradient(to bottom, rgba(23,18,13,0) 55%, #17120d 100%), url('images/hero.jpg') center/cover no-repeat;
-      }
-      .hero-label { position: relative; margin-top: -28px; }
-      /* HP: kolom email dan tombol ditumpuk supaya email mudah diketik */
-      .subscribe-form { flex-direction: column; align-items: stretch; gap: 10px; padding: 0; border: none; background: none; backdrop-filter: none; }
-      .subscribe-form input { flex: none; padding: 15px 22px; border-radius: 40px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.14); text-align: center; }
-      .subscribe-form button { padding: 15px 22px; font-size: 1rem; }
-    }
-
-    /* CATATAN TERBARU */
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-    .chip {
-      border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-muted);
-      padding: 8px 16px; border-radius: 999px; font: inherit; font-size: 0.85rem; cursor: pointer;
-    }
-    .chip.active { background: var(--btn-green); border-color: var(--btn-green); color: #fff; }
-    .notes-list { display: flex; flex-direction: column; gap: 20px; margin-bottom: 20px; }
-    .note-card {
-      display: grid; grid-template-columns: 240px 1fr; gap: 0;
-      background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px;
-      overflow: hidden; text-decoration: none; color: inherit;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .note-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
-    .note-card[hidden] { display: none; }
-    .note-card img { width: 100%; height: 100%; min-height: 170px; object-fit: cover; display: block; }
-    .note-body { padding: 20px 22px; display: flex; flex-direction: column; }
-    .note-title { font-family: 'Newsreader', serif; font-size: 1.6rem; font-weight: 500; line-height: 1.2; margin-bottom: 8px; }
-    .note-excerpt { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px; }
-    .note-more { margin-top: auto; font-size: 0.88rem; font-weight: 600; color: var(--accent-gold); }
-    .notes-foot { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 60px; }
-    .notes-foot a { color: var(--accent-gold); }
-    @media (max-width: 640px) {
-      .note-card { grid-template-columns: 1fr; }
-      .note-card img { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
-    }
-
-    /* RESPONSIVE DESIGN */
-    @media (max-width: 768px) {
-      .resource-row {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
-    }
-
-    /* WHO IS SAN MALIQUE */
-    .about-section {
-      margin-top: 60px;
-      padding-top: 40px;
-      border-top: 1px solid var(--border-color);
-    }
-
-    .about-section h2 {
-      font-family: 'Newsreader', serif;
-      font-size: 2.2rem;
-      text-align: center;
-      margin-bottom: 30px;
-      font-weight: 400;
-    }
-
-    .about-img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: 16px;
-      margin-bottom: 30px;
-    }
-
-    .about-text {
-      max-width: 800px;
-      margin: 0 auto;
-      font-size: 0.95rem;
-      color: #333;
-      line-height: 1.8;
-    }
-
-    .about-text p {
-      margin-bottom: 18px;
-    }
-
-    .about-list {
-      margin-left: 20px;
-      margin-top: 15px;
-    }
-
-    .about-list li {
-      margin-bottom: 8px;
-      color: var(--text-muted);
-    }
-
-    footer {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border-color);
-      margin-top: 60px;
-    }
+    /* motion */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+    .reveal.in{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.scroll-cue span{animation:none}html{scroll-behavior:auto}}
   </style>
   <!-- Vercel Web Analytics -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -499,50 +198,137 @@
   <script defer src="/sm-visit.js"></script>
 </head>
 <body>
-  <script>
-    (function () {
-      var h = location.hash, seen = false;
-      try { seen = sessionStorage.getItem('sm_explore') === '1'; } catch (e) {}
-      if (!seen && (h === '' || h === '#' || h === '#subscribe')) document.documentElement.classList.add('landing');
-    })();
-  </script>
 
-  <!-- NAVBAR -->
-  <header>
-    <div class="logo">San Malique</div>
-    <nav>
-      <a href="#">Home</a>
-      <a href="#catatan">Catatan</a>
-      <a href="#resources">The Resources</a>
-      <a href="#about">About</a>
-      <a href="jasa-menulis-buku.html">Jasa Menulis</a>
-      <a href="/global/">English</a>
-    </nav>
-    <a href="#subscribe" class="btn-subscribe-head">Subscribe</a>
-  </header>
+<header><div class="wrap">
+  <a class="logo" href="#">San <span>Malique</span></a>
+  <nav>
+    <a href="#nyari-cuan">Portable Income</a>
+    <a href="#mini-ecourse">Mini E-Course</a>
+    <a href="#slow-living">Slow Living</a>
+    <a href="#faith">Faith &amp; Quran</a>
+    <a href="#catatan">Catatan</a>
+    <a href="/global/">English</a>
+  </nav>
+  <a href="#subscribe" class="btn-head">Subscribe</a>
+</div></header>
 
-  <div class="container">
-
-    <!-- HERO NEWSLETTER -->
-    <div class="hero-newsletter" id="subscribe">
-      <div class="hero-label">Muslim Portable Life</div>
-      <h1 class="hero-title">Build a Life of Faith, Freedom &amp; Purpose.</h1>
-      <p class="hero-desc">
-        Sharing tentang iman, Al-Qur'an, life, dan perjalanan membangun Portable Life &amp; Income. Sebuah perjalanan untuk terus memperbaiki diri, charge iman, dan terus bermanfaat di manapun berada.
-      </p>
-      <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/jejak" method="post" target="_blank">
-        <input type="email" name="email" placeholder="Email kamu" aria-label="Email kamu" required>
-        <button type="submit">Dapatkan catatan gratis</button>
-      </form>
-      <p class="hero-proof">Diikuti 170K+ followers di berbagai platform.</p>
-      <a href="#catatan" class="hero-read-first">Mau explore isi websitenya dulu? &rarr;</a>
+<main>
+<!-- 1. HERO -->
+<section class="hero dark grain" id="subscribe"><div class="wrap">
+  <div class="hero-photo"><img src="images/perjalanan/makkah-jendela-kabah.jpg" alt="San Malique bekerja dari jendela yang menghadap Ka'bah"></div>
+  <div class="hero-text">
+    <span class="sticker">Portable Life · Portable Income · Faith</span>
+    <h1>Build a Life of <em>Faith</em>, Freedom &amp; Purpose.</h1>
+    <p class="desc">Lebih dari sepuluh tahun aku menjalani Portable Life: tinggal lama di berbagai negara, dari Haramain sampai Eropa, dengan income yang ikut ke mana pun aku tinggal.</p>
+    <p class="desc">Di sini aku sharing tentang Portable Income, slow living, iman, dan Al-Qur'an, supaya hidup terus bertumbuh dan bermanfaat di mana pun kita berada.</p>
+    <div class="pills">
+      <a class="pill solid" href="#nyari-cuan">Nyari Cuan <i>&darr;</i></a>
+      <a class="pill" href="#mini-ecourse">Mini E-Course <i>&darr;</i></a>
+      <a class="pill" href="#slow-living">Slow Living Haramain <i>&darr;</i></a>
+      <a class="pill solid" href="#faith">Faith &amp; Quran <i>&darr;</i></a>
     </div>
+    <form class="sub-form" action="https://buttondown.com/api/emails/embed-subscribe/jejak" method="post" target="_blank">
+      <input type="email" name="email" placeholder="Email kamu" aria-label="Email kamu" required>
+      <button type="submit">Get Free Reflections</button>
+    </form>
+    <p class="proof">Diikuti 175K+ followers di berbagai platform.</p>
+    <a class="read-first" href="#catatan">Baca catatanku dulu &rarr;</a>
+  </div>
+  <a class="scroll-cue" href="#angka">Scroll<span>&darr;</span></a>
+</div></section>
 
-    <!-- SECTION 1: CATATAN TERBARU (FEED + FILTER KATEGORI) -->
+<!-- 2. ANGKA -->
+<section class="dark stats-band" id="angka"><div class="wrap">
+  <div class="stats">
+    <div class="stat reveal"><b>28</b><span>buku &amp; e-book</span></div>
+    <div class="stat reveal"><b>500+</b><span>pembeli e-book</span></div>
+    <div class="stat reveal"><b>10+</b><span>tahun slow living</span></div>
+    <div class="stat reveal"><b>175K+</b><span>followers</span></div>
+  </div>
+</div></section>
+
+<!-- 3. PERJALANAN -->
+<section class="light" id="perjalanan"><div class="wrap">
+  <span class="eyebrow reveal">Perjalananku</span>
+  <h2 class="reveal">Satu kemampuan, <em>banyak negara</em>.</h2>
+  <p class="lead reveal">Buku pertamaku terbit tahun 2018. Sejak itu aku menulis, mengajar, dan membangun usaha dari mana pun aku tinggal.</p>
+  <div class="journey" aria-label="Tempat tinggal lama San Malique">
+    <div class="stop"><img src="images/perjalanan/makkah-clock-tower.jpg" alt="Bekerja di depan Clock Tower, Makkah" loading="lazy"><div class="info"><span class="n">01</span><h3>Haramain</h3><p>Hampir 2 tahun, sampai sekarang.</p></div></div>
+    <div class="stop"><img src="images/perjalanan/turki-istanbul-bangku.jpg" alt="Membaca di bangku taman masjid, Istanbul" loading="lazy"><div class="info"><span class="n">02</span><h3>Turki</h3><p>Hampir 2 tahun di Istanbul.</p></div></div>
+    <div class="stop text-only"><div class="info"><span class="n">03</span><h3>Yordania</h3><p>Hampir 1 tahun.</p></div></div>
+    <div class="stop"><img src="images/perjalanan/oman.jpg" alt="Di depan Kulliyah Sultan Qaboos, Oman" loading="lazy"><div class="info"><span class="n">04</span><h3>Oman</h3><p>Sekitar 4 bulan.</p></div></div>
+    <div class="stop"><img src="images/perjalanan/eropa-pegunungan.jpg" alt="Menikmati kopi menghadap pegunungan Eropa" loading="lazy"><div class="info"><span class="n">05</span><h3>Eropa</h3><p>Berbulan-bulan.</p></div></div>
+    <div class="stop"><img src="images/perjalanan/asia-tengah-salju.jpg" alt="Membaca mushaf di depan jendela bersalju, Asia Tengah" loading="lazy"><div class="info"><span class="n">06</span><h3>Asia Tengah</h3><p>Berbulan-bulan.</p></div></div>
+  </div>
+  <p class="hint">Geser untuk melihat semuanya &rarr;</p>
+  <p class="journey-end reveal">…dan berbagai negara lainnya, berbulan-bulan bahkan bertahun-tahun.</p>
+</div></section>
+
+<!-- 4. PORTABLE INCOME -->
+<section class="dark grain" id="nyari-cuan"><div class="wrap">
+  <span class="eyebrow reveal">Portable Income</span>
+  <h2 class="reveal">Build Portable Income. <em>Live a Portable Life.</em></h2>
+  <p class="lead reveal">Mulai dari e-book, lanjut ke mini e-course kalau ingin dibimbing.</p>
+  <div class="cards two">
+    <a class="card reveal" href="nyari-cuan-bundle.html"><img src="images/nyari-cuan-bundle.jpg" alt="Nyari Cuan Bundle 3 e-book" loading="lazy"><div class="body"><span class="tag">Bestseller</span><h3>Nyari Cuan Bundle</h3><p>3 e-book: Nyari Cuan dari Negara Mana Aja, Remote Work, dan Konten Faceless.</p><div class="price"><s>Rp147.000</s>Rp109.000</div><span class="go">Lihat bundle &rarr;</span></div></a>
+    <a class="card reveal" href="portable-life-income-bundle.html"><img src="images/portable-life-income-bundle-cover.jpg" alt="Portable Life &amp; Income Bundle" loading="lazy"><div class="body"><span class="tag">Bestseller</span><h3>Portable Life &amp; Income Bundle</h3><p>3 e-book: Nyari Cuan, Remote Work, dan Slow Living di Haramain.</p><div class="price"><s>Rp147.000</s>Rp109.000</div><span class="go">Lihat bundle &rarr;</span></div></a>
+  </div>
+  <p class="sublabel">E-book satuan · Rp49.000</p>
+  <div class="mini-list">
+    <a class="mini reveal" href="nyari-cuan.html"><img src="images/nyari-cuan-cover.jpeg" alt="" loading="lazy"><div><b>Nyari Cuan dari Negara Mana Aja</b><span>Lihat &rarr;</span></div></a>
+    <a class="mini reveal" href="nyari-cuan-remote-work.html"><img src="images/remote-work-cover.jpg" alt="" loading="lazy"><div><b>Nyari Cuan dari Remote Work</b><span>Lihat &rarr;</span></div></a>
+    <a class="mini reveal" href="nyari-cuan-konten-faceless.html"><img src="images/faceless-cover.jpg" alt="" loading="lazy"><div><b>Nyari Cuan dari Konten Faceless</b><span>Lihat &rarr;</span></div></a>
+  </div>
+</div></section>
+
+<!-- 5. MINI E-COURSE -->
+<section class="dark" id="mini-ecourse" style="padding-top:20px"><div class="wrap">
+  <span class="eyebrow reveal">Mini E-Course</span>
+  <h2 class="reveal">Pengen dibimbing sampai punya <em>Portable Income</em>?</h2>
+  <p class="lead reveal">Belajar dari video, praktik dari e-book, dan didampingi kalau kamu butuh.</p>
+  <div class="cards two">
+    <a class="card reveal" href="mini-ecourse-nyari-cuan.html"><img src="images/mec-banner-wide.jpg" alt="Mini E-Course Nyari Cuan dari Negara Mana Aja" loading="lazy"><div class="body"><h3>Nyari Cuan dari Negara Mana Aja</h3><p>5 video modul, 3 e-book, dan workbook praktik.</p><div class="price">Rp149.000 <span style="font-weight:600;font-size:14px;opacity:.8">· VIP Rp599.000</span></div><span class="go">Lihat mini e-course &rarr;</span></div></a>
+    <a class="card reveal" href="mini-ecourse-remote-work.html"><img src="images/mecrw-wide.jpg" alt="Mini E-Course Nyari Cuan dari Remote Work" loading="lazy"><div class="body"><span class="tag beige-tag">Pre-order</span><h3>Nyari Cuan dari Remote Work</h3><p>Dari mengenali value sampai apply, interview, dan offer.</p><div class="price">Rp99.000 <span style="font-weight:600;font-size:14px;opacity:.8">· VIP Rp399.000</span></div><span class="go">Lihat mini e-course &rarr;</span></div></a>
+  </div>
+  <p class="note">Semua peserta masuk Grup Portable Income Alumni.</p>
+</div></section>
+
+<!-- 6. SLOW LIVING HARAMAIN -->
+<section class="beige" id="slow-living"><div class="wrap">
+  <span class="eyebrow reveal">Slow Living Haramain</span>
+  <h2 class="reveal">Slow living lama di <em>Makkah &amp; Madinah</em>.</h2>
+  <p class="lead reveal">Panduan tinggal lebih lama di Haramain, dari pengalaman tinggal langsung di sana.</p>
+  <div class="cards two">
+    <a class="card reveal" href="haramain.html"><img src="images/haramain.jpg" alt="E-book Slow Living di Haramain" loading="lazy"><div class="body"><h3>Slow Living di Haramain</h3><p>Iqamah, budget, tempat tinggal, dan keseharian tinggal lama di Makkah &amp; Madinah.</p><div class="price">Rp49.000</div><span class="go">Lihat e-book &rarr;</span></div></a>
+    <a class="card reveal" href="haramain-income-bundle.html"><img src="images/haramain-income-cover.jpg" alt="Bundle Slow Living Haramain dan Nyari Cuan" loading="lazy"><div class="body"><h3>Haramain + Nyari Cuan Bundle</h3><p>Di mana ingin tinggal, dan bagaimana tetap punya income dari sana.</p><div class="price"><s>Rp98.000</s>Rp79.000</div><span class="go">Lihat bundle &rarr;</span></div></a>
+  </div>
+</div></section>
+
+<!-- 7. FAITH & QURAN -->
+<section class="faith" id="faith"><div class="wrap">
+  <span class="eyebrow reveal">Faith &amp; Quran</span>
+  <h2 class="reveal">Iman yang ikut dibawa <em>ke mana pun</em>.</h2>
+  <div class="cards two">
+    <div class="faith-card reveal"><h3>Tahfidz Online Academy</h3><p>Menghafal dan menjaga Al-Qur'an bersama musyrif/musyrifah, lebih dari 10 tahun mendampingi penghafal Al-Qur'an.</p><a class="btn gold" href="https://tahfidzonline.com">Hafal Qur'an dari Mana Aja &rarr;</a></div>
+    <div class="faith-card reveal"><h3>ATHAR</h3><p>Renungan, journaling, dan e-book reflektif untuk menjaga hati di tengah kesibukan.</p><a class="btn outline" href="faith-quran.html">Jelajahi ATHAR &rarr;</a></div>
+  </div>
+</div></section>
+
+<!-- 8. JASA MENULIS BUKU -->
+<section class="light" style="padding-bottom:30px"><div class="wrap">
+  <div class="service reveal">
+    <div><h3>Punya cerita atau ilmu yang ingin jadi buku?</h3><p>Aku bantu menuliskannya, dari wawancara sampai naskah jadi. 28 buku dan e-book sudah aku tulis.</p></div>
+    <a class="btn brown" href="jasa-menulis-buku.html">Lihat Jasa Menulis Buku &rarr;</a>
+  </div>
+</div></section>
+
+<!-- 9. CATATAN TERBARU -->
+<section class="light" id="catatan"><div class="wrap">
+<!-- SECTION 1: CATATAN TERBARU (FEED + FILTER KATEGORI) -->
     <!-- Cara tambah tulisan: salin satu blok <a class="note-card"> di bawah, taruh paling atas,
          isi data-cat dengan salah satu: faith | quran | work | slowliving.
          Tombol kategori muncul otomatis hanya untuk kategori yang sudah ada tulisannya. -->
-    <div id="catatan">
+    <div>
       <h2 class="section-main-title">Catatan Terbaru</h2>
       <p class="section-subtitle">Renungan, tadabbur, dan catatan dari perjalanan membangun portable life.</p>
 
@@ -564,101 +350,14 @@
 
       <p class="notes-foot">Catatan baru ditulis berkala. <a href="#subscribe">Subscribe</a> biar nggak ketinggalan.</p>
     </div>
+</div></section>
+</main>
 
-    <!-- SECTION 2: THE RESOURCES SECTION -->
-    <div id="resources">
-      <h2 class="section-main-title">The Resources</h2>
-      <p class="section-subtitle">Etalase Karya, Digital Product (E-Book), Live Session.</p>
-
-      <div class="resources-container">
-
-        <!-- POSTER 01: PORTABLE INCOME & WORK -->
-        <div class="resource-row">
-          <a href="portable-income-landing.html" class="resource-img-wrap">
-            <img src="images/the sources/income-work.jpeg" alt="Portable Income & Work">
-          </a>
-          <div class="resource-content">
-            <span class="resource-num">01</span>
-            <h3 class="resource-title">Portable Income & Work</h3>
-            <p class="resource-subhead">Untuk kamu yang ingin membangun penghasilan dan pekerjaan fleksibel dari mana saja.</p>
-            <p class="resource-desc">
-              Koleksi panduan remote work, produk digital, monetisasi keahlian, strategi membangun sumber penghasilan yang tidak terikat satu lokasi, serta tools dan template yang mendukung perjalananmu.
-            </p>
-            <a href="portable-income-landing.html" class="btn-read-more">Read More &rarr;</a>
-          </div>
-        </div>
-
-        <!-- POSTER 02: PORTABLE LIFE & SLOW LIVING -->
-        <div class="resource-row">
-          <a href="slow-living-landing.html" class="resource-img-wrap">
-            <img src="images/the sources/slow-living.jpeg" alt="Portable Life & Slow Living">
-          </a>
-          <div class="resource-content">
-            <span class="resource-num">02</span>
-            <h3 class="resource-title">Portable Life & Slow Living</h3>
-            <p class="resource-subhead">Untuk kamu yang ingin menjalani slow living dan tinggal lebih lama di berbagai negara.</p>
-            <p class="resource-desc">
-              Koleksi panduan slow living di Haramain dan Eropa, pengalaman hidup lintas negara, tempat tinggal, biaya hidup, serta tips praktis untuk membangun kehidupan yang lebih fleksibel dan bermakna.
-            </p>
-            <a href="slow-living-landing.html" class="btn-read-more">Read More &rarr;</a>
-          </div>
-        </div>
-
-        <!-- POSTER 03: FAITH, QURAN & LEARNING -->
-        <div class="resource-row">
-          <a href="faith-quran.html" class="resource-img-wrap">
-            <img src="images/the sources/faith-quran.jpeg" alt="Faith, Quran & Learning">
-          </a>
-          <div class="resource-content">
-            <span class="resource-num">03</span>
-            <h3 class="resource-title">Faith, Quran & Learning</h3>
-            <p class="resource-subhead">Untuk kamu yang ingin mendekat kepada Allah melalui karya, pembelajaran, dan kehidupan yang lebih bermakna.</p>
-            <p class="resource-desc">
-              Koleksi program Tahfidz Online Academy, e-book dan materi pembelajaran, karya ATHAR, serta renungan, dan Islamic lifestyle untuk menemani perjalanan kehidupan sehari-hari.
-            </p>
-            <a href="faith-quran.html" class="btn-read-more">Read More &rarr;</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- WHO IS SAN MALIQUE -->
-    <div class="about-section" id="about">
-      <h2>Who is San Malique?</h2>
-      <img src="images/hero.jpg" alt="San Malique" class="about-img">
-      
-      <div class="about-text">
-        <h3 style="font-family: 'Newsreader', serif; font-size: 1.8rem; font-weight: 400; margin-bottom: 10px;">Assalamu 'alaikum.</h3>
-        <p><strong>I'm San Malique.</strong></p>
-        <p>Entrepreneur, strategist, and founder — building businesses, products, and communities around faith, the Qur'an, and a more portable way of life.</p>
-        <p>Lebih dari 10 tahun, saya banyak <em>slow living</em> dan tinggal lama di berbagai negara, menjalani berbagai <em>digital work</em>, belajar dan mengajar Al-Qur'an, menulis buku, dan menjalani berbagai fase kehidupan yang ikut membentuk cara saya melihat dunia.</p>
-        <p>Saya pernah tinggal lama di Haramain, Eropa, Central Asia, Oman, Jordan, Turki, dan beberapa negara lainnya. Selama perjalanan itu, saya membangun bisnis, membuat produk digital, mengajar Al-Qur'an, menulis buku, dan terus belajar bagaimana membawa iman dan Al-Qur'an ke berbagai negara yang saya tinggali.</p>
-        <p>Menulis adalah benang merah dari semuanya. Sejak buku fisik pertama terbit tahun 2018, alhamdulillah sudah lahir <strong>28 buku dan e-book</strong>, termasuk <em>Mencari Cahaya Para Nabi di Tiga Kota Suci</em> yang menjadi bestseller, dengan lebih dari 300 penjualan e-book. Sekarang saya juga membantu orang lain menulis buku mereka sendiri lewat <a href="jasa-menulis-buku.html">Jasa Menulis Buku</a>.</p>
-        <p>Saya ingin menjalani kehidupan yang saya desain sendiri dan Allah izinkan. Alhamdulillah.</p>
-        <p>Perjalanan itu kemudian melahirkan beberapa karya, brand, dan project yang dari dulu sampai sekarang terus Allah titipkan kepada saya, termasuk Tahfidz Online Academy, Yalla Hajj, Isya Indonesia, ATHAR, sebuah project untuk Muslim creatives, dan San Malique.</p>
-        <p>Masing-masing lahir dari bagian perjalanan yang berbeda.</p>
-        <p>Dan perjalanan ini masih terus berkembang.</p>
-        <p>Ada beberapa hal baru yang sedang saya bangun, termasuk sebuah project tentang <em>portable income</em> — tentang bagaimana membangun sumber penghasilan yang bisa ikut bergerak bersama kehidupan kita, tanpa harus selalu terikat pada satu tempat.</p>
-        <p>San Malique adalah tempat saya menyimpan catatan dari semuanya:</p>
-        <ul class="about-list">
-          <li>Tentang iman.</li>
-          <li>Tentang Al-Qur'an.</li>
-          <li>Tentang kehidupan.</li>
-          <li>Tentang ma'isyah.</li>
-          <li>Tentang pekerjaan dan membangun sesuatu.</li>
-          <li>Tentang perjalanan.</li>
-          <li>Dan tentang bagaimana membangun kehidupan yang bisa terus berjalan, di mana pun kita berada.</li>
-        </ul>
-      </div>
-    </div>
-
-  </div>
-
-  <footer>
-    &copy; 2026 SAN MALIQUE. All rights reserved.
-    <p class="footer-visits" id="vc" hidden></p>
-  </footer>
+<footer><div class="wrap">
+  <div class="flinks"><a href="#nyari-cuan">Portable Income</a><a href="#mini-ecourse">Mini E-Course</a><a href="#slow-living">Slow Living</a><a href="#faith">Faith &amp; Quran</a><a href="jasa-menulis-buku.html">Jasa Menulis</a><a href="/global/">English</a></div>
+  &copy; 2026 SAN MALIQUE. All rights reserved.
+  <p class="footer-visits" id="vc" hidden></p>
+</div></footer>
 
   <script>
     (function () {
@@ -685,28 +384,12 @@
     })();
   </script>
 
-  <script>
-    (function () {
-      var root = document.documentElement;
-      function explore(target) {
-        root.classList.remove('landing');
-        try { sessionStorage.setItem('sm_explore', '1'); } catch (e) {}
-        var el = target && document.querySelector(target);
-        if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
-      }
-      document.addEventListener('click', function (e) {
-        var a = e.target.closest && e.target.closest('a[href^="#"]');
-        if (!a || !root.classList.contains('landing')) return;
-        var h = a.getAttribute('href');
-        if (h === '#' || h === '#subscribe') return;
-        e.preventDefault();
-        explore(h);
-        try { history.replaceState(null, '', h); } catch (err) {}
-      });
-      window.addEventListener('hashchange', function () {
-        if (root.classList.contains('landing') && location.hash && location.hash !== '#subscribe') explore(location.hash);
-      });
-    })();
-  </script>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+})();
+</script>
 </body>
 </html>
