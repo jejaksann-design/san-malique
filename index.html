@@ -56,6 +56,12 @@
     nav a:hover{color:var(--warm)}
     .btn-head{font-size:13px;font-weight:700;text-decoration:none;color:var(--ink);background:var(--gold);padding:8px 16px;border-radius:999px}
     @media(min-width:900px){nav{display:flex}}
+    .head-right{display:flex;align-items:center;gap:10px}
+    .lang{display:flex;border:1px solid var(--line-d);border-radius:999px;padding:3px;background:rgba(255,255,255,.06)}
+    .lang button{font:inherit;font-size:12px;font-weight:800;letter-spacing:1px;border:0;background:transparent;color:var(--muted-d);padding:6px 11px;border-radius:999px;cursor:pointer}
+    .lang button[aria-pressed="true"]{background:var(--beige);color:var(--ink)}
+    .en-only{display:none}
+    html[lang="en"] .en-only{display:block}
 
     /* hero */
     .hero{padding:0 0 56px;overflow:hidden}
@@ -206,10 +212,16 @@
     <a href="#mini-ecourse">Mini E-Course</a>
     <a href="#slow-living">Slow Living</a>
     <a href="#faith">Faith &amp; Quran</a>
-    <a href="#catatan">Catatan</a>
-    <a href="/global/">English</a>
+    <a href="#catatan" data-en="Notes">Catatan</a>
+    <a href="/global/">Global Editions</a>
   </nav>
-  <a href="#subscribe" class="btn-head">Subscribe</a>
+  <div class="head-right">
+    <div class="lang" role="group" aria-label="Bahasa">
+      <button type="button" data-lang="id" aria-pressed="true">ID</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a href="#subscribe" class="btn-head">Subscribe</a>
+  </div>
 </div></header>
 
 <main>
@@ -219,20 +231,20 @@
   <div class="hero-text">
     <span class="sticker">Portable Life · Portable Income · Faith</span>
     <h1>Build a Life of <em>Faith</em>, Freedom &amp; Purpose.</h1>
-    <p class="desc">Lebih dari sepuluh tahun aku menjalani Portable Life: tinggal lama di berbagai negara, dari Haramain sampai Eropa, dengan income yang ikut ke mana pun aku tinggal.</p>
-    <p class="desc">Di sini aku sharing tentang Portable Income, slow living, iman, dan Al-Qur'an, supaya hidup terus bertumbuh dan bermanfaat di mana pun kita berada.</p>
+    <p class="desc" data-en="For more than ten years I&amp;#39;ve lived a Portable Life: staying long in different countries, from the Haramain to Europe, with an income that comes with me wherever I live.">Lebih dari sepuluh tahun aku menjalani Portable Life: tinggal lama di berbagai negara, dari Haramain sampai Eropa, dengan income yang ikut ke mana pun aku tinggal.</p>
+    <p class="desc" data-en="Here I share about Portable Income, slow living, faith, and the Qur&amp;#39;an, so life keeps growing and stays meaningful wherever we are.">Di sini aku sharing tentang Portable Income, slow living, iman, dan Al-Qur'an, supaya hidup terus bertumbuh dan bermanfaat di mana pun kita berada.</p>
     <div class="pills">
-      <a class="pill solid" href="#nyari-cuan">Nyari Cuan <i>&darr;</i></a>
+      <a class="pill solid" href="#nyari-cuan" data-en="Make Money Anywhere &lt;i&gt;&amp;darr;&lt;/i&gt;">Nyari Cuan <i>&darr;</i></a>
       <a class="pill" href="#mini-ecourse">Mini E-Course <i>&darr;</i></a>
-      <a class="pill" href="#slow-living">Slow Living Haramain <i>&darr;</i></a>
+      <a class="pill" href="#slow-living" data-en="Slow Living in the Haramain &lt;i&gt;&amp;darr;&lt;/i&gt;">Slow Living Haramain <i>&darr;</i></a>
       <a class="pill solid" href="#faith">Faith &amp; Quran <i>&darr;</i></a>
     </div>
     <form class="sub-form" action="https://buttondown.com/api/emails/embed-subscribe/jejak" method="post" target="_blank">
-      <input type="email" name="email" placeholder="Email kamu" aria-label="Email kamu" required>
+      <input type="email" name="email" placeholder="Email kamu" data-en-ph="Your email" aria-label="Email" required>
       <button type="submit">Get Free Reflections</button>
     </form>
-    <p class="proof">Diikuti 175K+ followers di berbagai platform.</p>
-    <a class="read-first" href="#catatan">Baca catatanku dulu &rarr;</a>
+    <p class="proof" data-en="Followed by 175K+ people across platforms.">Diikuti 175K+ followers di berbagai platform.</p>
+    <a class="read-first" href="#catatan" data-en="Read my notes first &amp;rarr;">Baca catatanku dulu &rarr;</a>
   </div>
   <a class="scroll-cue" href="#angka">Scroll<span>&darr;</span></a>
 </div></section>
@@ -240,85 +252,86 @@
 <!-- 2. ANGKA -->
 <section class="dark stats-band" id="angka"><div class="wrap">
   <div class="stats">
-    <div class="stat reveal"><b>28</b><span>buku &amp; e-book</span></div>
-    <div class="stat reveal"><b>500+</b><span>pembeli e-book</span></div>
-    <div class="stat reveal"><b>10+</b><span>tahun slow living</span></div>
+    <div class="stat reveal"><b>28</b><span data-en="books &amp;amp; e-books">buku &amp; e-book</span></div>
+    <div class="stat reveal"><b>500+</b><span data-en="e-book buyers">pembeli e-book</span></div>
+    <div class="stat reveal"><b>10+</b><span data-en="years of slow living">tahun slow living</span></div>
     <div class="stat reveal"><b>175K+</b><span>followers</span></div>
   </div>
 </div></section>
 
 <!-- 3. PERJALANAN -->
 <section class="light" id="perjalanan"><div class="wrap">
-  <span class="eyebrow reveal">Perjalananku</span>
-  <h2 class="reveal">Satu kemampuan, <em>banyak negara</em>.</h2>
-  <p class="lead reveal">Buku pertamaku terbit tahun 2018. Sejak itu aku menulis, mengajar, dan membangun usaha dari mana pun aku tinggal.</p>
+  <span class="eyebrow reveal" data-en="My Journey">Perjalananku</span>
+  <h2 class="reveal" data-en="One skill, &lt;em&gt;many countries&lt;/em&gt;.">Satu skill, <em>banyak negara</em>.</h2>
+  <p class="lead reveal" data-en="My first book came out in 2018. My printed book, &lt;em&gt;Mencari Cahaya Para Nabi di Tiga Kota Suci&lt;/em&gt;, became a bestseller published by Gramedia. Since then, I&amp;#39;ve kept writing, teaching, building digital products and businesses, from wherever I live.">Buku pertamaku terbit pada 2018. Buku fisikku, <em>Mencari Cahaya Para Nabi di Tiga Kota Suci</em>, kemudian menjadi bestseller dan diterbitkan oleh Gramedia. Sejak itu, aku terus menulis, mengajar, mengembangkan digital products, dan membangun businesses, dari mana pun aku tinggal.</p>
   <div class="journey" aria-label="Tempat tinggal lama San Malique">
-    <div class="stop"><img src="images/perjalanan/makkah-clock-tower.jpg" alt="Bekerja di depan Clock Tower, Makkah" loading="lazy"><div class="info"><span class="n">01</span><h3>Haramain</h3><p>Hampir 2 tahun, sampai sekarang.</p></div></div>
-    <div class="stop"><img src="images/perjalanan/turki-istanbul-bangku.jpg" alt="Membaca di bangku taman masjid, Istanbul" loading="lazy"><div class="info"><span class="n">02</span><h3>Turki</h3><p>Hampir 2 tahun di Istanbul.</p></div></div>
-    <div class="stop text-only"><div class="info"><span class="n">03</span><h3>Yordania</h3><p>Hampir 1 tahun.</p></div></div>
-    <div class="stop"><img src="images/perjalanan/oman.jpg" alt="Di depan Kulliyah Sultan Qaboos, Oman" loading="lazy"><div class="info"><span class="n">04</span><h3>Oman</h3><p>Sekitar 4 bulan.</p></div></div>
-    <div class="stop"><img src="images/perjalanan/eropa-pegunungan.jpg" alt="Menikmati kopi menghadap pegunungan Eropa" loading="lazy"><div class="info"><span class="n">05</span><h3>Eropa</h3><p>Berbulan-bulan.</p></div></div>
-    <div class="stop"><img src="images/perjalanan/asia-tengah-salju.jpg" alt="Membaca mushaf di depan jendela bersalju, Asia Tengah" loading="lazy"><div class="info"><span class="n">06</span><h3>Asia Tengah</h3><p>Berbulan-bulan.</p></div></div>
+    <div class="stop"><img src="images/perjalanan/makkah-clock-tower.jpg" alt="Bekerja di depan Clock Tower, Makkah" loading="lazy"><div class="info"><span class="n">01</span><h3>Haramain</h3><p data-en="Almost 2 years, and counting.">Hampir 2 tahun, sampai sekarang.</p></div></div>
+    <div class="stop"><img src="images/perjalanan/turki-istanbul-bangku.jpg" alt="Membaca di bangku taman masjid, Istanbul" loading="lazy"><div class="info"><span class="n">02</span><h3 data-en="Türkiye">Turki</h3><p data-en="Almost 2 years in Istanbul.">Hampir 2 tahun di Istanbul.</p></div></div>
+    <div class="stop text-only"><div class="info"><span class="n">03</span><h3 data-en="Jordan">Yordania</h3><p data-en="Almost 1 year.">Hampir 1 tahun.</p></div></div>
+    <div class="stop"><img src="images/perjalanan/oman.jpg" alt="Di depan Kulliyah Sultan Qaboos, Oman" loading="lazy"><div class="info"><span class="n">04</span><h3>Oman</h3><p data-en="About 4 months.">Sekitar 4 bulan.</p></div></div>
+    <div class="stop"><img src="images/perjalanan/eropa-pegunungan.jpg" alt="Menikmati kopi menghadap pegunungan Eropa" loading="lazy"><div class="info"><span class="n">05</span><h3 data-en="Europe">Eropa</h3><p data-en="Several months.">Berbulan-bulan.</p></div></div>
+    <div class="stop"><img src="images/perjalanan/asia-tengah-salju.jpg" alt="Membaca mushaf di depan jendela bersalju, Asia Tengah" loading="lazy"><div class="info"><span class="n">06</span><h3 data-en="Central Asia">Asia Tengah</h3><p data-en="Several months.">Berbulan-bulan.</p></div></div>
   </div>
-  <p class="hint">Geser untuk melihat semuanya &rarr;</p>
-  <p class="journey-end reveal">…dan berbagai negara lainnya, berbulan-bulan bahkan bertahun-tahun.</p>
+  <p class="hint" data-en="Swipe to see them all &amp;rarr;">Geser untuk melihat semuanya &rarr;</p>
+  <p class="journey-end reveal" data-en="…and many other countries, for months and even years.">…dan berbagai negara lainnya, berbulan-bulan bahkan bertahun-tahun.</p>
 </div></section>
 
 <!-- 4. PORTABLE INCOME -->
 <section class="dark grain" id="nyari-cuan"><div class="wrap">
   <span class="eyebrow reveal">Portable Income</span>
   <h2 class="reveal">Build Portable Income. <em>Live a Portable Life.</em></h2>
-  <p class="lead reveal">Mulai dari e-book, lanjut ke mini e-course kalau ingin dibimbing.</p>
+  <p class="lead reveal" data-en="Start with an e-book, then move on to a mini e-course if you want guidance.">Mulai dari e-book, lanjut ke mini e-course kalau ingin dibimbing.</p>
   <div class="cards two">
-    <a class="card reveal" href="nyari-cuan-bundle.html"><img src="images/nyari-cuan-bundle.jpg" alt="Nyari Cuan Bundle 3 e-book" loading="lazy"><div class="body"><span class="tag">Bestseller</span><h3>Nyari Cuan Bundle</h3><p>3 e-book: Nyari Cuan dari Negara Mana Aja, Remote Work, dan Konten Faceless.</p><div class="price"><s>Rp147.000</s>Rp109.000</div><span class="go">Lihat bundle &rarr;</span></div></a>
-    <a class="card reveal" href="portable-life-income-bundle.html"><img src="images/portable-life-income-bundle-cover.jpg" alt="Portable Life &amp; Income Bundle" loading="lazy"><div class="body"><span class="tag">Bestseller</span><h3>Portable Life &amp; Income Bundle</h3><p>3 e-book: Nyari Cuan, Remote Work, dan Slow Living di Haramain.</p><div class="price"><s>Rp147.000</s>Rp109.000</div><span class="go">Lihat bundle &rarr;</span></div></a>
+    <a class="card reveal" href="nyari-cuan-bundle.html"><img src="images/nyari-cuan-bundle.jpg" alt="Nyari Cuan Bundle 3 e-book" loading="lazy"><div class="body"><span class="tag">Bestseller</span><h3>Nyari Cuan Bundle</h3><p data-en="3 e-books: Nyari Cuan dari Negara Mana Aja, Remote Work, and Konten Faceless.">3 e-book: Nyari Cuan dari Negara Mana Aja, Remote Work, dan Konten Faceless.</p><div class="price"><s>Rp147.000</s>Rp109.000</div><span class="go" data-en="See bundle &amp;rarr;">Lihat bundle &rarr;</span></div></a>
+    <a class="card reveal" href="portable-life-income-bundle.html"><img src="images/portable-life-income-bundle-cover.jpg" alt="Portable Life &amp; Income Bundle" loading="lazy"><div class="body"><span class="tag">Bestseller</span><h3>Portable Life &amp; Income Bundle</h3><p data-en="3 e-books: Nyari Cuan, Remote Work, and Slow Living di Haramain.">3 e-book: Nyari Cuan, Remote Work, dan Slow Living di Haramain.</p><div class="price"><s>Rp147.000</s>Rp109.000</div><span class="go" data-en="See bundle &amp;rarr;">Lihat bundle &rarr;</span></div></a>
   </div>
-  <p class="sublabel">E-book satuan · Rp49.000</p>
+  <p class="note en-only">These e-books are written in Bahasa Indonesia. Looking for English editions? <a href="/global/" style="color:var(--gold);font-weight:700">See Global Editions &rarr;</a></p>
+  <p class="sublabel" data-en="Single e-books · Rp49.000">E-book satuan · Rp49.000</p>
   <div class="mini-list">
-    <a class="mini reveal" href="nyari-cuan.html"><img src="images/nyari-cuan-cover.jpeg" alt="" loading="lazy"><div><b>Nyari Cuan dari Negara Mana Aja</b><span>Lihat &rarr;</span></div></a>
-    <a class="mini reveal" href="nyari-cuan-remote-work.html"><img src="images/remote-work-cover.jpg" alt="" loading="lazy"><div><b>Nyari Cuan dari Remote Work</b><span>Lihat &rarr;</span></div></a>
-    <a class="mini reveal" href="nyari-cuan-konten-faceless.html"><img src="images/faceless-cover.jpg" alt="" loading="lazy"><div><b>Nyari Cuan dari Konten Faceless</b><span>Lihat &rarr;</span></div></a>
+    <a class="mini reveal" href="nyari-cuan.html"><img src="images/nyari-cuan-cover.jpeg" alt="" loading="lazy"><div><b>Nyari Cuan dari Negara Mana Aja</b><span data-en="See &amp;rarr;">Lihat &rarr;</span></div></a>
+    <a class="mini reveal" href="nyari-cuan-remote-work.html"><img src="images/remote-work-cover.jpg" alt="" loading="lazy"><div><b>Nyari Cuan dari Remote Work</b><span data-en="See &amp;rarr;">Lihat &rarr;</span></div></a>
+    <a class="mini reveal" href="nyari-cuan-konten-faceless.html"><img src="images/faceless-cover.jpg" alt="" loading="lazy"><div><b>Nyari Cuan dari Konten Faceless</b><span data-en="See &amp;rarr;">Lihat &rarr;</span></div></a>
   </div>
 </div></section>
 
 <!-- 5. MINI E-COURSE -->
 <section class="dark" id="mini-ecourse" style="padding-top:20px"><div class="wrap">
   <span class="eyebrow reveal">Mini E-Course</span>
-  <h2 class="reveal">Pengen dibimbing sampai punya <em>Portable Income</em>?</h2>
-  <p class="lead reveal">Belajar dari video, praktik dari e-book, dan didampingi kalau kamu butuh.</p>
+  <h2 class="reveal" data-en="Want guidance until you have a &lt;em&gt;Portable Income&lt;/em&gt;?">Pengen dibimbing sampai punya <em>Portable Income</em>?</h2>
+  <p class="lead reveal" data-en="Learn from videos, practice with e-books, and get mentoring when you need it.">Belajar dari video, praktik dari e-book, dan didampingi kalau kamu butuh.</p>
   <div class="cards two">
-    <a class="card reveal" href="mini-ecourse-nyari-cuan.html"><img src="images/mec-banner-wide.jpg" alt="Mini E-Course Nyari Cuan dari Negara Mana Aja" loading="lazy"><div class="body"><h3>Nyari Cuan dari Negara Mana Aja</h3><p>5 video modul, 3 e-book, dan workbook praktik.</p><div class="price">Rp149.000 <span style="font-weight:600;font-size:14px;opacity:.8">· VIP Rp599.000</span></div><span class="go">Lihat mini e-course &rarr;</span></div></a>
-    <a class="card reveal" href="mini-ecourse-remote-work.html"><img src="images/mecrw-wide.jpg" alt="Mini E-Course Nyari Cuan dari Remote Work" loading="lazy"><div class="body"><span class="tag beige-tag">Pre-order</span><h3>Nyari Cuan dari Remote Work</h3><p>Dari mengenali value sampai apply, interview, dan offer.</p><div class="price">Rp99.000 <span style="font-weight:600;font-size:14px;opacity:.8">· VIP Rp399.000</span></div><span class="go">Lihat mini e-course &rarr;</span></div></a>
+    <a class="card reveal" href="mini-ecourse-nyari-cuan.html"><img src="images/mec-banner-wide.jpg" alt="Mini E-Course Nyari Cuan dari Negara Mana Aja" loading="lazy"><div class="body"><h3>Nyari Cuan dari Negara Mana Aja</h3><p data-en="5 video modules, 3 e-books, and a practice workbook.">5 video modul, 3 e-book, dan workbook praktik.</p><div class="price">Rp149.000 <span style="font-weight:600;font-size:14px;opacity:.8">· VIP Rp599.000</span></div><span class="go" data-en="See mini e-course &amp;rarr;">Lihat mini e-course &rarr;</span></div></a>
+    <a class="card reveal" href="mini-ecourse-remote-work.html"><img src="images/mecrw-wide.jpg" alt="Mini E-Course Nyari Cuan dari Remote Work" loading="lazy"><div class="body"><span class="tag beige-tag">Pre-order</span><h3>Nyari Cuan dari Remote Work</h3><p data-en="From knowing your value to applying, interviewing, and getting an offer.">Dari mengenali value sampai apply, interview, dan offer.</p><div class="price">Rp99.000 <span style="font-weight:600;font-size:14px;opacity:.8">· VIP Rp399.000</span></div><span class="go" data-en="See mini e-course &amp;rarr;">Lihat mini e-course &rarr;</span></div></a>
   </div>
-  <p class="note">Semua peserta masuk Grup Portable Income Alumni.</p>
+  <p class="note" data-en="Every participant joins the Portable Income Alumni group.">Semua peserta masuk Grup Portable Income Alumni.</p>
 </div></section>
 
 <!-- 6. SLOW LIVING HARAMAIN -->
 <section class="beige" id="slow-living"><div class="wrap">
   <span class="eyebrow reveal">Slow Living Haramain</span>
-  <h2 class="reveal">Slow living lama di <em>Makkah &amp; Madinah</em>.</h2>
-  <p class="lead reveal">Panduan tinggal lebih lama di Haramain, dari pengalaman tinggal langsung di sana.</p>
+  <h2 class="reveal" data-en="Long-term slow living in &lt;em&gt;Makkah &amp;amp; Madinah&lt;/em&gt;.">Slow living lama di <em>Makkah &amp; Madinah</em>.</h2>
+  <p class="lead reveal" data-en="A guide to staying longer in the Haramain, from living there myself.">Panduan tinggal lebih lama di Haramain, dari pengalaman tinggal langsung di sana.</p>
   <div class="cards two">
-    <a class="card reveal" href="haramain.html"><img src="images/haramain.jpg" alt="E-book Slow Living di Haramain" loading="lazy"><div class="body"><h3>Slow Living di Haramain</h3><p>Iqamah, budget, tempat tinggal, dan keseharian tinggal lama di Makkah &amp; Madinah.</p><div class="price">Rp49.000</div><span class="go">Lihat e-book &rarr;</span></div></a>
-    <a class="card reveal" href="haramain-income-bundle.html"><img src="images/haramain-income-cover.jpg" alt="Bundle Slow Living Haramain dan Nyari Cuan" loading="lazy"><div class="body"><h3>Haramain + Nyari Cuan Bundle</h3><p>Di mana ingin tinggal, dan bagaimana tetap punya income dari sana.</p><div class="price"><s>Rp98.000</s>Rp79.000</div><span class="go">Lihat bundle &rarr;</span></div></a>
+    <a class="card reveal" href="haramain.html"><img src="images/haramain.jpg" alt="E-book Slow Living di Haramain" loading="lazy"><div class="body"><h3>Slow Living di Haramain</h3><p data-en="Iqamah, budget, housing, and everyday life during a long stay in Makkah &amp;amp; Madinah.">Iqamah, budget, tempat tinggal, dan keseharian tinggal lama di Makkah &amp; Madinah.</p><div class="price">Rp49.000</div><span class="go" data-en="See e-book &amp;rarr;">Lihat e-book &rarr;</span></div></a>
+    <a class="card reveal" href="haramain-income-bundle.html"><img src="images/haramain-income-cover.jpg" alt="Bundle Slow Living Haramain dan Nyari Cuan" loading="lazy"><div class="body"><h3>Haramain + Nyari Cuan Bundle</h3><p data-en="Where you want to live, and how to keep earning from there.">Di mana ingin tinggal, dan bagaimana tetap punya income dari sana.</p><div class="price"><s>Rp98.000</s>Rp79.000</div><span class="go" data-en="See bundle &amp;rarr;">Lihat bundle &rarr;</span></div></a>
   </div>
 </div></section>
 
 <!-- 7. FAITH & QURAN -->
 <section class="faith" id="faith"><div class="wrap">
   <span class="eyebrow reveal">Faith &amp; Quran</span>
-  <h2 class="reveal">Iman yang ikut dibawa <em>ke mana pun</em>.</h2>
+  <h2 class="reveal" data-en="Faith that travels &lt;em&gt;with you&lt;/em&gt;.">Iman yang ikut dibawa <em>ke mana pun</em>.</h2>
   <div class="cards two">
-    <div class="faith-card reveal"><h3>Tahfidz Online Academy</h3><p>Menghafal dan menjaga Al-Qur'an bersama musyrif/musyrifah, lebih dari 10 tahun mendampingi penghafal Al-Qur'an.</p><a class="btn gold" href="https://tahfidzonline.com">Hafal Qur'an dari Mana Aja &rarr;</a></div>
-    <div class="faith-card reveal"><h3>ATHAR</h3><p>Renungan, journaling, dan e-book reflektif untuk menjaga hati di tengah kesibukan.</p><a class="btn outline" href="faith-quran.html">Jelajahi ATHAR &rarr;</a></div>
+    <div class="faith-card reveal"><h3>Tahfidz Online Academy</h3><p data-en="Memorize and preserve the Qur&amp;#39;an with a musyrif/musyrifah. Guiding Qur&amp;#39;an memorizers for more than 10 years.">Menghafal dan menjaga Al-Qur'an bersama musyrif/musyrifah, lebih dari 10 tahun mendampingi penghafal Al-Qur'an.</p><a class="btn gold" href="https://tahfidzonline.com" data-en="Memorize the Qur&amp;#39;an from Anywhere &amp;rarr;">Hafal Qur'an dari Mana Aja &rarr;</a></div>
+    <div class="faith-card reveal"><h3>ATHAR</h3><p data-en="Reflections, journaling, and reflective e-books to keep the heart steady in a busy life.">Renungan, journaling, dan e-book reflektif untuk menjaga hati di tengah kesibukan.</p><a class="btn outline" href="faith-quran.html" data-en="Explore ATHAR &amp;rarr;">Jelajahi ATHAR &rarr;</a></div>
   </div>
 </div></section>
 
 <!-- 8. JASA MENULIS BUKU -->
 <section class="light" style="padding-bottom:30px"><div class="wrap">
   <div class="service reveal">
-    <div><h3>Punya cerita atau ilmu yang ingin jadi buku?</h3><p>Aku bantu menuliskannya, dari wawancara sampai naskah jadi. 28 buku dan e-book sudah aku tulis.</p></div>
-    <a class="btn brown" href="jasa-menulis-buku.html">Lihat Jasa Menulis Buku &rarr;</a>
+    <div><h3 data-en="Have a story or knowledge you want to turn into a book?">Punya cerita atau ilmu yang ingin jadi buku?</h3><p data-en="I&amp;#39;ll help you write it, from interviews to the finished manuscript. I&amp;#39;ve written 28 books and e-books.">Aku bantu menuliskannya, dari wawancara sampai naskah jadi. 28 buku dan e-book sudah aku tulis.</p></div>
+    <a class="btn brown" href="jasa-menulis-buku.html" data-en="See Book Writing Service &amp;rarr;">Lihat Jasa Menulis Buku &rarr;</a>
   </div>
 </div></section>
 
@@ -329,8 +342,8 @@
          isi data-cat dengan salah satu: faith | quran | work | slowliving.
          Tombol kategori muncul otomatis hanya untuk kategori yang sudah ada tulisannya. -->
     <div>
-      <h2 class="section-main-title">Catatan Terbaru</h2>
-      <p class="section-subtitle">Renungan, tadabbur, dan catatan dari perjalanan membangun portable life.</p>
+      <h2 class="section-main-title" data-en="Latest Notes">Catatan Terbaru</h2>
+      <p class="section-subtitle" data-en="Reflections, tadabbur, and notes from building a portable life.">Renungan, tadabbur, dan catatan dari perjalanan membangun portable life.</p>
 
       <div class="chips" id="chips" role="tablist" aria-label="Filter kategori"></div>
 
@@ -348,13 +361,13 @@
 
       </div>
 
-      <p class="notes-foot">Catatan baru ditulis berkala. <a href="#subscribe">Subscribe</a> biar nggak ketinggalan.</p>
+      <p class="notes-foot" data-en="New notes are written regularly. &lt;a href=&quot;#subscribe&quot;&gt;Subscribe&lt;/a&gt; so you don&amp;#39;t miss them.">Catatan baru ditulis berkala. <a href="#subscribe">Subscribe</a> biar nggak ketinggalan.</p>
     </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <div class="flinks"><a href="#nyari-cuan">Portable Income</a><a href="#mini-ecourse">Mini E-Course</a><a href="#slow-living">Slow Living</a><a href="#faith">Faith &amp; Quran</a><a href="jasa-menulis-buku.html">Jasa Menulis</a><a href="/global/">English</a></div>
+  <div class="flinks"><a href="#nyari-cuan">Portable Income</a><a href="#mini-ecourse">Mini E-Course</a><a href="#slow-living">Slow Living</a><a href="#faith">Faith &amp; Quran</a><a href="jasa-menulis-buku.html" data-en="Book Writing">Jasa Menulis</a><a href="/global/">English</a></div>
   &copy; 2026 SAN MALIQUE. All rights reserved.
   <p class="footer-visits" id="vc" hidden></p>
 </div></footer>
@@ -389,6 +402,24 @@
   if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+})();
+</script>
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('[data-en]'));
+  var ph=[].slice.call(document.querySelectorAll('[data-en-ph]'));
+  els.forEach(function(e){e.dataset.id=e.innerHTML});
+  ph.forEach(function(e){e.dataset.idPh=e.placeholder});
+  function set(l){
+    els.forEach(function(e){e.innerHTML=l==='en'?e.dataset.en:e.dataset.id});
+    ph.forEach(function(e){e.placeholder=l==='en'?e.dataset.enPh:e.dataset.idPh});
+    document.documentElement.lang=l;
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false')});
+    try{localStorage.setItem('sm-lang',l)}catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.lang)})});
+  var saved=null;try{saved=localStorage.getItem('sm-lang')}catch(e){}
+  if(saved==='en')set('en');
 })();
 </script>
 </body>
