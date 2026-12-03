@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Mentoring | San Malique</title>
+<meta name="description" content="Mentoring 1-on-1 bersama San Malique: sesi bedah, roadmap pribadi, dan pendampingan 2–6 bulan. Terbatas 3 slot per bulan.">
+<meta property="og:title" content="Private Mentoring · San Malique">
+<meta property="og:description" content="Roadmap yang dibuat khusus untukmu. Mulai Rp2.000.000, terbatas 3 slot per bulan.">
+<meta property="og:image" content="https://sanmalique.com/images/private-wide.jpg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0806;--brown:#2a1b11;--brown2:#3a2616;--card:rgba(255,240,215,.04);--line:rgba(212,175,95,.18);--gold:#d4a94a;--gold2:#f1dca4;--text:#f4ece0;--muted:#c4b6a2;--dim:#8f8270}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);font-size:17px;line-height:1.7;background:var(--ink);
+ background-image:radial-gradient(1200px 700px at 50% -10%,#4a3020 0%,rgba(74,48,32,0) 60%),linear-gradient(180deg,#140d09 0%,#2a1b11 30%,#120c08 55%,#2b1c12 80%,#0b0806 100%);background-attachment:scroll}
+a{color:var(--gold)}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+section{padding:64px 0;position:relative}
+.kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);background:rgba(212,169,74,.08);padding:7px 14px;border-radius:999px}
+.label{font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+h1{font-family:'Lora',serif;font-weight:700;font-size:clamp(40px,11vw,64px);line-height:1.04;letter-spacing:-.5px;margin:20px 0 16px}
+h1 em,h2 em{font-style:italic;color:var(--gold)}
+h2{font-family:'Lora',serif;font-weight:700;font-size:clamp(28px,7vw,38px);line-height:1.18;margin-bottom:16px}
+h3{font-family:'Lora',serif;font-size:21px;line-height:1.3;margin-bottom:6px}
+p{margin-bottom:14px}
+.muted{color:var(--muted)}
+.lead{font-size:19px;color:var(--muted)}
+.hook{font-family:'Lora',serif;font-style:italic;font-size:clamp(22px,6vw,28px);line-height:1.4;color:var(--gold2)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(11,8,6,.6);border-bottom:1px solid rgba(212,169,74,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{font-family:'Lora',serif;font-weight:700;color:var(--text);text-decoration:none;font-size:18px}
+.brand span{color:var(--gold)}
+.nav a.cta-s{font-size:14px;font-weight:800;text-decoration:none;color:#1a110a;background:var(--gold);padding:8px 14px;border-radius:999px}
+/* hero */
+.hero{padding-top:40px;text-align:left}
+.slider{margin:34px 0 0;position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:12px;padding:0}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;scroll-snap-align:center;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.dots button{width:8px;height:8px;border-radius:99px;border:0;background:rgba(212,169,74,.35);padding:0;transition:all .3s}
+.dots button.on{width:24px;background:var(--gold)}
+.hero-photo{margin:34px -16px 0;position:relative;overflow:hidden;height:min(92vw,460px)}
+.hero-photo img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;will-change:transform}
+.hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,8,6,0) 50%,rgba(20,13,9,.95) 100%)}
+@media(min-width:712px){.hero-photo{margin:34px 0 0;border-radius:22px}}
+.btns{display:grid;gap:10px;margin-top:26px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:18px;padding:17px 20px;border-radius:14px;background:linear-gradient(135deg,#c89a3c 0%,#f1dca4 50%,#a8741c 100%);background-size:200% 200%;color:#1a110a;box-shadow:0 10px 30px rgba(212,169,74,.25);animation:shine 6s ease-in-out infinite}
+.btn.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold);box-shadow:none;animation:none}
+@keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px}
+.stat b{display:block;font-family:'Lora',serif;font-size:40px;line-height:1;color:var(--gold)}
+.stat span{font-size:14px;color:var(--muted)}
+/* marquee */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:8px 0}
+.track{display:flex;gap:36px;white-space:nowrap;width:max-content;animation:scroll 28s linear infinite}
+.track span{font-family:'Lora',serif;font-style:italic;font-size:22px;color:var(--gold2);opacity:.85}
+.track span:after{content:"✦";font-style:normal;color:var(--gold);margin-left:36px;font-size:14px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* cards */
+.grid{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.path{display:flex;gap:14px;align-items:flex-start}
+.path .n{flex:0 0 38px;height:38px;border-radius:50%;background:rgba(212,169,74,.14);color:var(--gold);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.path p{margin:0;color:var(--muted);font-size:16px;line-height:1.55}
+/* before after */
+.ba{display:grid;gap:12px}
+@media(min-width:600px){.ba{grid-template-columns:1fr 1fr}}
+.ba .card h3{font-size:18px;margin-bottom:12px}
+.ba ul{list-style:none}
+.ba li{position:relative;padding-left:28px;margin-bottom:10px;font-size:16px;line-height:1.55}
+.ba .before li:before{content:"✕";position:absolute;left:0;color:#b5735a;font-weight:800}
+.ba .after{border-color:rgba(212,169,74,.5);background:rgba(212,169,74,.07)}
+.ba .after li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+/* modules */
+.mod{position:relative;padding:22px 20px 20px 74px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.mod .big{position:absolute;left:18px;top:16px;font-family:'Lora',serif;font-size:40px;font-weight:700;color:var(--gold);opacity:.9;line-height:1}
+.mod p{margin:0;color:var(--muted);font-size:16px;line-height:1.55}
+.mod .tag{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+/* bonus */
+.bonus{display:flex;gap:16px;align-items:center}
+.bonus img{width:110px;height:110px;object-fit:cover;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.5);flex:0 0 auto}
+.bonus .ph{width:92px;height:128px;border-radius:8px;flex:0 0 auto;background:linear-gradient(160deg,#4a3020,#1a110a);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;color:var(--gold);font-size:13px;text-align:center;padding:8px}
+.bonus p{margin:0;color:var(--muted);font-size:15px}
+/* about */
+.about img{width:100%;border-radius:22px;display:block;margin-bottom:22px}
+.sig{font-family:'Lora',serif;font-style:italic;font-size:30px;color:var(--gold)}
+.facts{list-style:none;margin-top:10px}
+.facts li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.facts li b{color:var(--text)}
+/* pricing */
+.pkg{border-radius:22px;padding:26px 22px;background:var(--card);border:1px solid var(--line)}
+.pkg.main{border:1.5px solid var(--gold);background:linear-gradient(180deg,rgba(212,169,74,.12),rgba(212,169,74,.02));box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;color:#1a110a;background:var(--gold);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.pill.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.checks{list-style:none;margin:16px 0 20px}
+.checks li{position:relative;padding-left:28px;margin-bottom:10px;font-size:16px}
+.checks li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.strike{text-decoration:line-through;color:var(--dim)}
+.now{font-family:'Lora',serif;font-size:42px;font-weight:700;color:var(--gold);line-height:1}
+.small{font-size:14px;color:var(--dim);text-align:center;margin-top:12px}
+.more{margin-top:34px}
+.more .label{margin-bottom:6px}
+.prod{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--text)}
+.prod img{width:96px;height:128px;object-fit:cover;border-radius:10px;flex:0 0 auto;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.prod h3{font-size:19px;margin-bottom:4px}
+.prod p{margin:0 0 8px;color:var(--muted);font-size:15px;line-height:1.5}
+.prod .pr{font-weight:800;color:var(--gold);font-size:16px}
+.prod .pr s{color:var(--dim);font-weight:500;margin-right:6px}
+.prod .go{font-size:14px;font-weight:700;color:var(--gold)}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;list-style:none;position:relative;padding-right:28px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:0;top:-2px;color:var(--gold);font-size:22px;transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin:10px 0 0;color:var(--muted);font-size:16px}
+.final{text-align:center}
+footer{padding:30px 0 50px;text-align:center;color:var(--dim);font-size:14px}
+/* motion */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}.reveal.d6{transition-delay:.48s}
+.line{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform 1.2s ease}
+.line.in{transform:scaleX(1)}
+.glow{position:fixed;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(212,169,74,.12),rgba(212,169,74,0) 70%);pointer-events:none;z-index:0;left:-120px;top:30vh;will-change:transform}
+main{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.track,.btn{animation:none}.line{transform:none}}
+
+.pkg{margin-bottom:0}
+.pkg .dur{font-family:'Lora',serif;font-size:24px;font-weight:700;margin-bottom:2px}
+.pkg .per{color:var(--dim);font-size:14px;margin-bottom:12px}
+.slot{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;font-weight:700;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:rgba(212,169,74,.06)}
+.slot i{width:8px;height:8px;border-radius:50%;background:#7fd18b;box-shadow:0 0 0 4px rgba(127,209,139,.18);display:inline-block}
+.hero-poster{margin-top:30px}
+.hero-poster img{width:100%;border-radius:20px;display:block;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+form label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+form label small{display:block;font-weight:400;color:var(--dim);font-size:13px}
+form input,form select,form textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:rgba(255,240,215,.05);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+form select option{color:#1a110a}
+form textarea{min-height:96px;resize:vertical}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+form .btn{width:100%;border:0;cursor:pointer;margin-top:22px;font-family:inherit}
+.err{color:#e59a7f;font-size:15px;margin-top:12px;display:none}
+.done{display:none;text-align:center}
+.done .ok{width:58px;height:58px;border-radius:50%;background:var(--gold);color:#1a110a;font-size:30px;font-weight:800;line-height:58px;margin:0 auto 14px}
+</style>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/sm-visit.js"></script>
+</head>
+<body>
+<div class="glow" id="glow"></div>
+<main>
+<div class="nav"><div class="wrap"><a class="brand" href="/">San <span>Malique</span></a><a class="cta-s" href="#daftar">Daftar</a></div></div>
+
+<section class="hero"><div class="wrap">
+  <span class="kicker reveal">Private Mentoring · 1-on-1</span>
+  <h1 class="reveal d1">Roadmap yang dibuat <em>khusus untukmu</em>.</h1>
+  <p class="lead reveal d2">Setiap orang punya titik awal yang beda. Skill beda, waktu beda, target juga beda. Di Private Mentoring, aku bedah kondisimu satu per satu, lalu kita jalankan langkahnya bareng.</p>
+  <div class="slot reveal d3"><i></i>Terbatas 3 slot per bulan</div>
+  <div class="hero-poster reveal d3"><img src="images/private-square.jpg" alt="Private Mentoring San Malique"></div>
+  <div class="btns reveal d4">
+    <a class="btn" href="#harga">Lihat Pilihan Paket</a>
+    <a class="btn ghost" href="#daftar">Daftar Sekarang</a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="label reveal">Untuk siapa</p>
+  <h2 class="reveal d1">Kalau kamu sudah tahu mau mulai, tapi <em>butuh arah yang pas</em>.</h2>
+  <div class="ba">
+    <div class="card before reveal d2"><h3>Sering terjadi</h3><ul>
+      <li>Sudah nonton banyak materi, tapi belum tahu mana yang cocok untuk kondisimu</li>
+      <li>Punya skill atau pengalaman, tapi bingung cara mengubahnya jadi penghasilan</li>
+      <li>Mulai, berhenti, mulai lagi, karena nggak ada yang mengecek progresmu</li>
+    </ul></div>
+    <div class="card after reveal d3"><h3>Setelah Private</h3><ul>
+      <li>Punya roadmap pribadi yang dibuat dari skill, waktu, dan targetmu sendiri</li>
+      <li>Setiap langkah dicek langsung oleh San Malique</li>
+      <li>Ada ritme, ada tempat bertanya, dan ada hasil yang bisa dilihat</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="label reveal">Alurnya</p>
+  <h2 class="reveal d1">Empat tahap, <em>satu tujuan</em>.</h2>
+  <div class="grid">
+    <div class="card path reveal d1"><div class="n">1</div><div><h3>Pondasi</h3><p>Pekan pertama, kamu dapat akses 5 video, 3 e-book, dan workbook sebagai gambaran umum. Dasarnya kamu pelajari sendiri, supaya sesi kita langsung fokus ke kasusmu.</p></div></div>
+    <div class="card path reveal d2"><div class="n">2</div><div><h3>Sesi Bedah</h3><p>Call 60–90 menit bersamaku. Kita bedah kondisimu: skill, pengalaman, waktu, dan target. Hasilnya roadmap pribadi yang aku susun khusus untukmu.</p></div></div>
+    <div class="card path reveal d3"><div class="n">3</div><div><h3>Pendampingan</h3><p>Chat langsung denganku, feedback voice note setiap pekan, review aset yang kamu buat (konten, produk, halaman jualan, atau CV), dan call evaluasi bulanan.</p></div></div>
+    <div class="card path reveal d4"><div class="n">4</div><div><h3>Evaluasi & Langkah Berikutnya</h3><p>Di akhir program, kita evaluasi hasilnya dan susun rencana 90 hari ke depan. Setelah itu kamu tetap di grup alumni.</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="label reveal">VIP atau Private?</p>
+  <h2 class="reveal d1">Dua jalan, <em>beda kebutuhan</em>.</h2>
+  <div class="ba">
+    <div class="card reveal d2"><h3>VIP Mentoring</h3><ul class="checks" style="margin:0">
+      <li>Kurikulum tetap 5 pekan, sama untuk semua peserta</li>
+      <li>Workbook VIP per pekan</li>
+      <li>Feedback voice note setiap pekan</li>
+      <li>Rp599.000</li>
+    </ul></div>
+    <div class="card after reveal d3"><h3>Private Mentoring</h3><ul class="checks" style="margin:0">
+      <li>Roadmap dibuat khusus dari kondisimu</li>
+      <li>Sesi bedah dan call evaluasi 1-on-1</li>
+      <li>Chat langsung dengan San Malique</li>
+      <li>Mulai Rp2.000.000</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="harga"><div class="wrap">
+  <p class="label reveal">Pilihan paket</p>
+  <h2 class="reveal d1">Pilih durasi yang <em>sesuai targetmu</em>.</h2>
+  <div class="grid">
+    <div class="pkg reveal d1">
+      <span class="pill ghost">2 BULAN</span>
+      <div class="dur">Fokus Mulai</div><p class="per">Cocok untuk satu target yang jelas</p>
+      <div class="price"><span class="now">Rp2.000.000</span></div>
+      <ul class="checks">
+        <li>5 video, 3 e-book &amp; workbook</li><li>Sesi Bedah + roadmap pribadi</li><li>1x call evaluasi</li>
+        <li>Chat langsung &amp; feedback voice note</li><li>Review 2 aset</li><li>Grup alumni</li>
+      </ul>
+      <a class="btn ghost" href="#daftar" data-pkg="Private 2 Bulan · Rp2.000.000">Pilih 2 Bulan</a>
+    </div>
+    <div class="pkg main reveal d2">
+      <span class="pill">PALING DIREKOMENDASIKAN · 3 BULAN</span>
+      <div class="dur">Bangun Sistem</div><p class="per">Waktu ideal untuk melihat hasil nyata</p>
+      <div class="price"><span class="now">Rp2.750.000</span></div>
+      <ul class="checks">
+        <li>5 video, 3 e-book &amp; workbook</li><li>Sesi Bedah + roadmap pribadi</li><li>2x call evaluasi</li>
+        <li>Chat langsung &amp; feedback voice note</li><li>Review 4 aset</li><li>Grup alumni</li>
+      </ul>
+      <a class="btn" href="#daftar" data-pkg="Private 3 Bulan · Rp2.750.000">Pilih 3 Bulan</a>
+    </div>
+    <div class="pkg reveal d3">
+      <span class="pill ghost">6 BULAN</span>
+      <div class="dur">Tumbuh Bareng</div><p class="per">Untuk yang ingin dikawal sampai stabil</p>
+      <div class="price"><span class="now">Rp4.900.000</span></div>
+      <ul class="checks">
+        <li>5 video, 3 e-book &amp; workbook</li><li>Sesi Bedah + roadmap pribadi</li><li>5x call evaluasi</li>
+        <li>Chat langsung &amp; feedback voice note</li><li>Review aset tanpa batas</li><li>Grup alumni</li>
+      </ul>
+      <a class="btn ghost" href="#daftar" data-pkg="Private 6 Bulan · Rp4.900.000">Pilih 6 Bulan</a>
+    </div>
+  </div>
+  <p class="small reveal">Terbatas 3 slot per bulan. Pembayaran dilakukan setelah slotmu dikonfirmasi admin.</p>
+</div></section>
+
+<section class="about"><div class="wrap">
+  <div class="line reveal" style="margin-bottom:48px"></div>
+  <img class="reveal" src="images/live-vip-haramain.jpg" alt="San Malique di Haramain">
+  <p class="label reveal">Mentormu</p>
+  <div class="sig reveal d1">San Malique</div>
+  <p class="muted reveal d2" style="margin-top:10px">Selama lebih dari sepuluh tahun, aku menjalani slow living sambil tinggal lama di berbagai negara. Aku tetap bisa menghasilkan uang karena membangun beberapa sumber income dari kemampuan dan pengalaman yang aku punya. Itu yang ingin aku bantu bangun bersamamu.</p>
+  <ul class="facts reveal d3">
+    <li><b>28 buku dan e-book</b> ditulis</li>
+    <li><b>Bisnis digital</b> yang dijalankan dari negara mana saja</li>
+    <li><b>Founder</b> pesantren tahfidz hybrid</li>
+  </ul>
+</div></section>
+
+<section id="daftar"><div class="wrap">
+  <p class="label reveal">Daftar</p>
+  <h2 class="reveal d1">Ceritakan sedikit <em>tentang dirimu</em>.</h2>
+  <p class="muted reveal d2">Isi form singkat ini. Admin akan menghubungimu untuk konfirmasi slot dan mengirim link pembayaran.</p>
+  <div class="card reveal d2" id="formCard">
+    <form id="f" novalidate>
+      <label for="nama">Nama lengkap</label><input id="nama" autocomplete="name" maxlength="80">
+      <label for="wa">Nomor WhatsApp</label><input id="wa" inputmode="tel" autocomplete="tel" placeholder="08..." maxlength="20">
+      <label for="domisili">Domisili<small>Kota dan negara tempat kamu tinggal sekarang</small></label><input id="domisili" maxlength="80">
+      <label for="kegiatan">Pekerjaan atau kegiatan sekarang</label><input id="kegiatan" maxlength="120">
+      <label for="skill">Skill atau pengalaman yang kamu punya</label><textarea id="skill" maxlength="1000"></textarea>
+      <label for="target">Target yang ingin kamu capai</label><textarea id="target" maxlength="1000"></textarea>
+      <label for="paket">Paket pilihan</label>
+      <select id="paket">
+        <option value="">Pilih paket</option>
+        <option>Private 2 Bulan · Rp2.000.000</option>
+        <option>Private 3 Bulan · Rp2.750.000</option>
+        <option>Private 6 Bulan · Rp4.900.000</option>
+        <option>Masih bingung, mau konsultasi dulu</option>
+      </select>
+      <label for="alasan">Kenapa kamu ingin ikut Private?</label><textarea id="alasan" maxlength="1000"></textarea>
+      <button class="btn" type="submit" id="kirim">Kirim Pendaftaran</button>
+      <p class="err" id="err"></p>
+    </form>
+  </div>
+  <div class="card done" id="done">
+    <div class="ok">✓</div>
+    <h3 id="doneT">Pendaftaranmu sudah masuk</h3>
+    <p class="muted" id="doneP">Admin akan menghubungimu lewat WhatsApp untuk konfirmasi slot. Biar lebih cepat, kamu juga bisa langsung kabari admin.</p>
+    <a class="btn" id="wa2" target="_blank" rel="noopener">Kabari Admin di WhatsApp</a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="label reveal">Pertanyaan</p>
+  <h2 class="reveal d1">Yang sering <em>ditanyakan</em>.</h2>
+  <div class="reveal d2">
+    <details><summary>Kapan mentoring dimulai?</summary><p>Setelah slotmu dikonfirmasi dan pembayaran masuk. Pekan pertama untuk pondasi (video, e-book, workbook), lalu kita jadwalkan Sesi Bedah.</p></details>
+    <details><summary>Sesi call lewat apa?</summary><p>Lewat Zoom, Google Meet, atau video call WhatsApp, menyesuaikan jadwal dan koneksimu.</p></details>
+    <details><summary>Chat dibalas kapan?</summary><p>Aku membalas chat dua hari dalam seminggu, Selasa dan Jumat. Dengan ritme ini, setiap jawaban bisa aku pikirkan dengan serius.</p></details>
+    <details><summary>Apa yang dimaksud review aset?</summary><p>Hasil kerja yang kamu buat selama program, misalnya konten, tulisan, produk digital, halaman jualan, CV, atau profil LinkedIn. Aku review dan kasih masukan detail.</p></details>
+    <details><summary>Aku sudah ikut mini e-course atau VIP. Bisa lanjut Private?</summary><p>Bisa. Isi form pendaftaran dan tulis di bagian alasan bahwa kamu sudah ikut. Admin akan menginformasikan penyesuaiannya.</p></details>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <p class="hook reveal">"Materi bikin paham. Pendampingan bikin jalan. Roadmap pribadi bikin kamu tahu langkah mana yang paling penting untukmu."</p>
+  <div class="btns reveal d1"><a class="btn" href="#daftar">Daftar Private Mentoring</a></div>
+  <p class="small reveal d2">Terbatas 3 slot per bulan</p>
+</div></section>
+
+<footer>&copy; 2026 San Malique</footer>
+</main>
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll('.reveal,.line').forEach(function(el){io.observe(el)});
+  var glow=document.getElementById('glow'),ticking=false,reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function onScroll(){var y=window.scrollY;if(glow)glow.style.transform='translate('+(Math.sin(y/400)*120+160)+'px,'+(Math.cos(y/500)*80)+'px)';ticking=false}
+  if(!reduce)window.addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(onScroll);ticking=true}},{passive:true});
+  setTimeout(function(){document.querySelectorAll('.hero .reveal').forEach(function(el){el.classList.add('in')})},60);
+
+  var ADMIN='6285523987358',$=function(i){return document.getElementById(i)};
+  document.querySelectorAll('[data-pkg]').forEach(function(a){a.addEventListener('click',function(){$('paket').value=a.getAttribute('data-pkg')})});
+  var Q=[['nama','Nama',1],['wa','WhatsApp',1],['domisili','Domisili',1],['kegiatan','Pekerjaan/kegiatan',1],['skill','Skill/pengalaman',1],['target','Target',1],['paket','Paket',1],['alasan','Alasan ikut Private',0]];
+  $('f').addEventListener('submit',function(ev){
+    ev.preventDefault();var v={},miss=[];
+    Q.forEach(function(q){v[q[0]]=$(q[0]).value.trim();if(q[2]&&!v[q[0]])miss.push(q[1])});
+    if(miss.length){$('err').textContent='Lengkapi dulu: '+miss.join(', ')+'.';$('err').style.display='block';return}
+    $('err').style.display='none';var b=$('kirim');b.disabled=true;b.textContent='Mengirim...';
+    var t='Assalamualaikum, admin. Aku mau daftar Private Mentoring.\n';Q.forEach(function(q){if(v[q[0]])t+='\n'+q[1]+': '+v[q[0]]});
+    var waFull='https://wa.me/'+ADMIN+'?text='+encodeURIComponent(t);
+    var waShort='https://wa.me/'+ADMIN+'?text='+encodeURIComponent('Assalamualaikum, admin. Aku '+v.nama+', baru saja mengisi pendaftaran Private Mentoring ('+v.paket+').');
+    var f={};Q.slice(1).forEach(function(q){f[q[0]]=v[q[0]]});
+    var ctrl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctrl)ctrl.abort()},8000);
+    fetch('/api/form-vip',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'private',nama:v.nama,pekan:'',f:f}),signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){return r.json()}).then(function(j){done(!!j.ok)}).catch(function(){done(false)})
+      .then(function(){clearTimeout(tm);b.disabled=false;b.textContent='Kirim Pendaftaran'});
+    function done(ok){
+      $('wa2').href=ok?waShort:waFull;
+      if(!ok){$('doneT').textContent='Satu langkah lagi';$('doneP').textContent='Koneksi sedang bermasalah. Tap tombol di bawah lalu tap Send di WhatsApp supaya pendaftaranmu sampai ke admin.';$('wa2').textContent='Kirim Pendaftaran lewat WhatsApp'}
+      $('formCard').style.display='none';$('done').style.display='block';$('done').classList.add('in');$('daftar').scrollIntoView({behavior:'smooth'});
+    }
+  });
+})();
+</script>
+</body>
+</html>

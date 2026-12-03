@@ -5,7 +5,7 @@ const kv = require('./_kv');
 const crypto = require('crypto');
 const PIN_HASH = 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3';
 const KEY = 'sm:fvip';
-const TYPES = ['perkenalan', 'checkin', 'tugas', 'refleksi'];
+const TYPES = ['perkenalan', 'checkin', 'tugas', 'refleksi', 'private'];
 
 function clean(v, max) { return String(v == null ? '' : v).slice(0, max || 3000); }
 

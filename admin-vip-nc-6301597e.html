@@ -35,6 +35,7 @@
     .tag { display:inline-block; font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:20px; background:#EDE6D9; color:var(--green); margin-right:6px; }
     .tag.tugas { background:var(--green); color:#fff; }
     .tag.refleksi { background:var(--gold); color:#fff; }
+    .tag.private { background:#2B2B2B; color:#F1DCA4; }
     .tag.perkenalan { background:#fff; border:1px solid var(--gold); color:var(--gold); }
     .item dl { margin-top:8px; font-size:0.9rem; }
     .item dt { font-weight:600; color:var(--green); margin-top:6px; }
@@ -64,7 +65,7 @@
     </div>
     <div class="card">
       <div class="row">
-        <select id="fType"><option value="">Semua jenis</option><option value="perkenalan">Perkenalan</option><option value="checkin">Check-in</option><option value="tugas">Tugas</option><option value="refleksi">Refleksi</option></select>
+        <select id="fType"><option value="">Semua jenis</option><option value="private">Daftar Private</option><option value="perkenalan">Perkenalan</option><option value="checkin">Check-in</option><option value="tugas">Tugas</option><option value="refleksi">Refleksi</option></select>
         <select id="fPekan"><option value="">Semua pekan</option><option>Pekan 1</option><option>Pekan 2</option><option>Pekan 3</option><option>Pekan 4</option><option>Pekan 5</option></select>
         <select id="fNama"><option value="">Semua peserta</option></select>
       </div>
@@ -76,12 +77,13 @@
 
 <script>
 var LABEL = {
+  wa: 'WhatsApp', paket: 'Paket', alasan: 'Alasan ikut Private',
   domisili: 'Domisili', kegiatan: 'Pekerjaan/kegiatan', skill: 'Skill utama', jalur: 'Jalur pilihan', target: 'Target 5 minggu', waktu: 'Waktu per minggu', ig: 'Instagram/portofolio', cv: 'CV/LinkedIn',
   selesai: 'Sudah selesai', proses: 'Sedang dikerjakan', sulit: 'Masih sulit', tanya: 'Pertanyaan untuk San Malique',
   link: 'Link hasil kerja', ringkas: 'Ringkasan hasil', belum: 'Belum selesai',
   progress: 'Progress terbesar', aset: 'Aset/hasil', perbaiki: 'Perlu diperbaiki', fokus: 'Fokus 30 hari', aksi: 'Tiga action', kesan: 'Masukan program'
 };
-var JENIS = { perkenalan: 'Perkenalan', checkin: 'Check-in', tugas: 'Tugas', refleksi: 'Refleksi' };
+var JENIS = { private: 'Daftar Private', perkenalan: 'Perkenalan', checkin: 'Check-in', tugas: 'Tugas', refleksi: 'Refleksi' };
 var rows = [], PIN = '';
 var $ = function (id) { return document.getElementById(id); };
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -101,7 +103,7 @@ function load() {
     .catch(function (m) { $('err').textContent = typeof m === 'string' ? m : 'Gagal memuat. Coba lagi.'; $('err').classList.remove('hide'); $('login').classList.remove('hide'); });
 }
 function draw() {
-  var names = []; rows.forEach(function (r) { if (names.indexOf(r.nama) < 0) names.push(r.nama); }); names.sort();
+  var names = []; rows.forEach(function (r) { if (r.type !== 'private' && names.indexOf(r.nama) < 0) names.push(r.nama); }); names.sort();
   var sel = $('fNama').value;
   $('fNama').innerHTML = '<option value="">Semua peserta</option>' + names.map(function (n) { return '<option' + (n === sel ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('');
   var h = '<tr><th>Peserta</th><th>Kenal</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>Akhir</th></tr>';
