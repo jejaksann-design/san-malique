@@ -153,6 +153,9 @@
     .sublabel{margin-top:40px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
 
     .private{display:flex;flex-direction:column;gap:8px;margin-top:16px;text-decoration:none;color:var(--warm);border-radius:24px;padding:24px 22px;border:1.5px solid var(--gold);background:linear-gradient(160deg,rgba(217,183,122,.12),rgba(255,255,255,.03))}
+    .private-img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;margin-bottom:8px}
+    @media(min-width:760px){.private{display:grid;grid-template-columns:320px 1fr;column-gap:28px;align-content:center}.private-img{grid-row:1/span 6;margin:0}}
+    .private .tag{justify-self:start;align-self:start}
     .private h3{font-size:26px}
     .private p{font-size:15px;line-height:1.55;color:var(--muted-d)}
     .private .price{color:var(--gold)}
@@ -310,6 +313,7 @@
     <a class="card reveal" href="mini-ecourse-remote-work.html"><img src="images/mecrw-wide.jpg" alt="Mini E-Course Nyari Cuan dari Remote Work" loading="lazy"><div class="body"><span class="tag beige-tag">Pre-order</span><h3>Nyari Cuan dari Remote Work</h3><p data-en="From knowing your value to applying, interviewing, and getting an offer.">Dari mengenali value sampai apply, interview, dan offer.</p><div class="price">Rp99.000 <span style="font-weight:600;font-size:14px;opacity:.8">· VIP Rp399.000</span></div><span class="go" data-en="See mini e-course &amp;rarr;">Lihat mini e-course &rarr;</span></div></a>
   </div>
   <a class="private reveal" href="private-mentoring.html">
+    <img class="private-img" src="images/private-mentoring-poster.jpg" alt="Private Mentoring San Malique, mulai Rp2.000.000, terbatas 3 slot per bulan" loading="lazy">
     <span class="tag beige-tag" data-en="Private Mentoring · 1-on-1">Private Mentoring · 1-on-1</span>
     <h3 data-en="Need a roadmap made just for you?">Butuh roadmap khusus untuk kondisimu?</h3>
     <p data-en="A 1-on-1 session to map your skills and targets, a personal roadmap, then 2–6 months of guidance with direct chat and evaluation calls. Limited to 3 slots per month.">Sesi bedah 1-on-1 dan roadmap pribadi sesuai skill dan targetmu, lalu pendampingan 2–6 bulan dengan chat langsung dan call evaluasi. Terbatas 3 slot per bulan.</p>
