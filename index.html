@@ -206,6 +206,14 @@
     .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
     .reveal.in{opacity:1;transform:none}
     @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.scroll-cue span{animation:none}html{scroll-behavior:auto}}
+    #portable-income,#ebook-cuan,#mini-ecourse,#nyari-cuan{scroll-margin-top:80px}
+    .path{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 34px}
+    .path a{display:block;padding:14px 14px 13px;border:1px solid rgba(217,183,122,.35);border-radius:14px;color:inherit;text-decoration:none;background:rgba(255,255,255,.03)}
+    .path a:hover{border-color:var(--gold)}
+    .path .n{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+    .path b{display:block;font-size:15px;line-height:1.3}
+    .path small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted-d)}
+    @media(max-width:760px){.path{grid-template-columns:1fr 1fr}}
   </style>
   <!-- Vercel Web Analytics -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -286,11 +294,17 @@
 </div></section>
 
 <!-- 4. PORTABLE INCOME -->
-<section class="dark grain" id="nyari-cuan"><div class="wrap">
+<section class="dark grain" id="nyari-cuan"><span id="portable-income"></span><div class="wrap">
   <span class="eyebrow reveal">Portable Income</span>
   <h2 class="reveal">Build Portable Income. <em>Live a Portable Life.</em></h2>
-  <p class="lead reveal" data-en="Start with an e-book, then move on to a mini e-course if you want guidance.">Mulai dari e-book, lanjut ke mini e-course kalau ingin dibimbing.</p>
-  <div class="cards two">
+  <p class="lead reveal" data-en="More than 10 years of slow living in different countries, with income that keeps running. Pick the learning path that fits you.">Lebih dari 10 tahun aku slow living di berbagai negara, dengan income yang tetap jalan. Tinggal pilih proses belajar yang paling cocok buatmu.</p>
+  <div class="path reveal">
+    <a href="#ebook-cuan"><span class="n" data-en="Read on your own">Baca sendiri</span><b>E-book</b><small data-en="From Rp49.000">Mulai Rp49.000</small></a>
+    <a href="#mini-ecourse"><span class="n" data-en="Video lessons">Belajar via video</span><b>Mini E-Course</b><small data-en="From Rp99.000">Mulai Rp99.000</small></a>
+    <a href="#mini-ecourse"><span class="n" data-en="With mentoring">Plus mentoring</span><b>VIP</b><small data-en="From Rp399.000">Mulai Rp399.000</small></a>
+    <a href="private-mentoring.html"><span class="n" data-en="Your own roadmap">Roadmap khusus</span><b>Private 1-on-1</b><small data-en="From Rp2.000.000">Mulai Rp2.000.000</small></a>
+  </div>
+  <div class="cards two" id="ebook-cuan">
     <a class="card reveal" href="nyari-cuan-bundle.html"><img src="images/nyari-cuan-bundle.jpg" alt="Nyari Cuan Bundle 3 e-book" loading="lazy"><div class="body"><span class="tag">Bestseller</span><h3>Nyari Cuan Bundle</h3><p data-en="3 e-books: Nyari Cuan dari Negara Mana Aja, Remote Work, and Konten Faceless.">3 e-book: Nyari Cuan dari Negara Mana Aja, Remote Work, dan Konten Faceless.</p><div class="price"><s>Rp147.000</s>Rp109.000</div><span class="go" data-en="See bundle &amp;rarr;">Lihat bundle &rarr;</span></div></a>
     <a class="card reveal" href="portable-life-income-bundle.html"><img src="images/portable-life-income-bundle-cover.jpg" alt="Portable Life &amp; Income Bundle" loading="lazy"><div class="body"><span class="tag">Bestseller</span><h3>Portable Life &amp; Income Bundle</h3><p data-en="3 e-books: Nyari Cuan, Remote Work, and Slow Living di Haramain.">3 e-book: Nyari Cuan, Remote Work, dan Slow Living di Haramain.</p><div class="price"><s>Rp147.000</s>Rp109.000</div><span class="go" data-en="See bundle &amp;rarr;">Lihat bundle &rarr;</span></div></a>
   </div>
