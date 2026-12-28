@@ -171,11 +171,12 @@ form.card{margin-top:16px}
 </style>
 <section class="card weeks">
   <h2>Rekap minggu di bulan ini</h2>
-  <details style="margin-bottom:14px"><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Impor data sekaligus</summary>
+  <button type="button" id="impOpen" style="margin-bottom:12px">Impor data sekaligus</button>
+  <div id="impBox" hidden style="margin-bottom:14px">
     <p class="muted">Tempel teks data yang dikirim Claude, lalu tekan Impor.</p>
     <textarea id="imp" rows="5" style="width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font-size:14px"></textarea>
     <button id="impBtn" style="margin-top:8px">Impor</button> <span class="muted" id="impMsg"></span>
-  </details>
+  </div>
   <div id="weeks"><p class="muted">Belum ada rekap untuk bulan ini.</p></div>
 </section>
 
@@ -249,6 +250,7 @@ $("month").addEventListener("change",e=>{cur=e.target.value;render()});
 $("share").addEventListener("change",e=>document.body.classList.toggle("share",e.target.checked));
 $("cancel").addEventListener("click",resetForm);
 
+$("impOpen").addEventListener("click",()=>{$("impBox").hidden=!$("impBox").hidden});
 $("impBtn").addEventListener("click",async()=>{
   let list;try{list=JSON.parse($("imp").value);if(!Array.isArray(list))throw 0}catch(e){$("impMsg").textContent="Format teks tidak dikenali.";return}
   $("impBtn").disabled=true;let n=0;
