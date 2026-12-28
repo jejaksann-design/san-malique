@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Income San</title>
-<meta name="claude:search" content="Pelacak income pribadi yang diisi tiap minggu. Mencatat pemasukan per sumber (produk digital, pendidikan digital, remote, kolaborasi brand, lainnya), bills yang dibayar, dan tabungan, lalu menampilkan total bulanan, porsi tiap sumber, progres tabungan, dan riwayat beberapa bulan. Ada mode share untuk kartu build in public. Mirip dashboard keuangan atau income tracker.">
+<meta name="claude:search" content="A private weekly income tracker. Log income per stream, bills paid and savings each week, then see the monthly total, income mix, savings progress and monthly history. Includes a share mode for build-in-public cards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -37,8 +37,8 @@ button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 <header class="top">
   <h1>Income San</h1>
   <div class="ctl">
-    <select id="month" aria-label="Pilih bulan"></select>
-    <label class="tog"><input type="checkbox" id="share"> Mode share</label>
+    <select id="month" aria-label="Choose month"></select>
+    <label class="tog"><input type="checkbox" id="share"> Share mode</label>
   </div>
 </header>
 <p id="status" class="muted"></p>
@@ -48,14 +48,14 @@ button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 body.locked #app{display:none}body:not(.locked) #gate{display:none}
 </style>
 <section class="card" id="gate">
-  <h2 id="gTitle">Masukkan PIN</h2>
-  <p class="muted" id="gInfo">PIN khusus halaman Income San.</p>
+  <h2 id="gTitle">Enter PIN</h2>
+  <p class="muted" id="gInfo">PIN for the Income San page.</p>
   <div id="setupBox" hidden>
-    <input id="admin" type="password" autocomplete="off" placeholder="PIN admin VIP (sekali ini saja)">
-    <input id="pin2" type="password" autocomplete="new-password" placeholder="Ulangi PIN baru">
+    <input id="admin" type="password" autocomplete="off" placeholder="VIP admin PIN (one time only)">
+    <input id="pin2" type="password" autocomplete="new-password" placeholder="Repeat new PIN">
   </div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="PIN">
-  <button class="pri" id="masuk">Masuk</button>
+  <button class="pri" id="masuk">Sign in</button>
   <p class="muted" id="gMsg"></p>
 </section>
 <div id="app">
@@ -81,17 +81,17 @@ body.locked #app{display:none}body:not(.locked) #gate{display:none}
 </style>
 <section class="hero" id="hero">
   <div>
-    <div class="lbl" id="hLabel">Uang masuk</div>
+    <div class="lbl" id="hLabel">Income</div>
     <div class="big" id="hTotal">Rp0</div>
     <div class="sub" id="hSub"></div>
     <div class="chips">
-      <div class="chip"><b id="cStreams">0</b><span>sumber income aktif</span></div>
-      <div class="chip priv"><b id="cBills">Rp0</b><span>bills dibayar</span></div>
-      <div class="chip priv"><b id="cSave">Rp0</b><span>masuk tabungan</span></div>
+      <div class="chip"><b id="cStreams">0</b><span>active income streams</span></div>
+      <div class="chip priv"><b id="cBills">Rp0</b><span>bills paid</span></div>
+      <div class="chip priv"><b id="cSave">Rp0</b><span>to savings</span></div>
     </div>
   </div>
   <div class="mix">
-    <h2>Porsi tiap sumber</h2>
+    <h2>Income mix</h2>
     <div id="mix"></div>
     <div class="note" id="mixNote"></div>
   </div>
@@ -113,18 +113,18 @@ body.locked #app{display:none}body:not(.locked) #gate{display:none}
 </style>
 <div class="grid">
   <section class="card goal priv">
-    <h2>Tabungan slow living</h2>
+    <h2>Slow living fund</h2>
     <div class="pct" id="gPct">0%</div>
     <div class="track"><i id="gBar" style="width:0"></i></div>
     <div id="gText" class="muted"></div>
     <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center">
       <label class="muted" for="target">Target (Rp)</label>
       <input id="target" type="number" inputmode="numeric" min="0" step="100000" style="min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:160px">
-      <button id="saveTarget">Simpan target</button>
+      <button id="saveTarget">Save target</button>
     </div>
   </section>
   <section class="card hist">
-    <h2>Riwayat bulanan</h2>
+    <h2>Monthly history</h2>
     <div id="hist"></div>
   </section>
 </div>
@@ -138,23 +138,23 @@ form.card{margin-top:16px}
 .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 </style>
 <form class="card priv" id="form">
-  <h2 id="fTitle">Tambah rekap minggu</h2>
+  <h2 id="fTitle">Add weekly recap</h2>
   <div class="fields">
-    <div class="f"><label for="start">Dari tanggal</label><input id="start" type="date" required></div>
-    <div class="f"><label for="end">Sampai tanggal</label><input id="end" type="date" required></div>
-    <div class="f"><label for="digital">Produk digital</label><input id="digital" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-    <div class="f"><label for="toa">Pendidikan digital (TOA)</label><input id="toa" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+    <div class="f"><label for="start">From</label><input id="start" type="date" required></div>
+    <div class="f"><label for="end">To</label><input id="end" type="date" required></div>
+    <div class="f"><label for="digital">Digital products</label><input id="digital" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+    <div class="f"><label for="toa">Digital education (TOA)</label><input id="toa" type="number" inputmode="numeric" min="0" placeholder="0"></div>
     <div class="f"><label for="remote">Remote</label><input id="remote" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-    <div class="f"><label for="brand">Kolaborasi brand (FYP)</label><input id="brand" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+    <div class="f"><label for="brand">Brand collaborations (FYP)</label><input id="brand" type="number" inputmode="numeric" min="0" placeholder="0"></div>
     <div class="f"><label for="yh">Yalla Hajj</label><input id="yh" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-    <div class="f"><label for="other">Lainnya</label><input id="other" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-    <div class="f"><label for="bills">Bills dibayar</label><input id="bills" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-    <div class="f"><label for="savings">Masuk tabungan slow living</label><input id="savings" type="number" inputmode="numeric" min="0" placeholder="0"></div>
-    <div class="f wide"><label for="note">Catatan</label><input id="note" type="text" placeholder="Misal: pembayaran belum masuk"></div>
+    <div class="f"><label for="other">Other</label><input id="other" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+    <div class="f"><label for="bills">Bills paid</label><input id="bills" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+    <div class="f"><label for="savings">Added to slow living fund</label><input id="savings" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+    <div class="f wide"><label for="note">Note</label><input id="note" type="text" placeholder="e.g. payment still pending"></div>
   </div>
   <div class="acts">
-    <button class="pri" type="submit" id="submit">Simpan rekap</button>
-    <button type="button" id="cancel" hidden>Batal edit</button>
+    <button class="pri" type="submit" id="submit">Save recap</button>
+    <button type="button" id="cancel" hidden>Cancel edit</button>
   </div>
   <p class="muted" id="fMsg"></p>
 </form>
@@ -170,14 +170,14 @@ form.card{margin-top:16px}
 .wk .amt{font-weight:800;font-size:18px}
 </style>
 <section class="card weeks">
-  <h2>Rekap minggu di bulan ini</h2>
-  <button type="button" id="impOpen" style="margin-bottom:12px">Impor data sekaligus</button>
+  <h2>Weekly recaps this month</h2>
+  <button type="button" id="impOpen" style="margin-bottom:12px">Import data in bulk</button>
   <div id="impBox" hidden style="margin-bottom:14px">
-    <p class="muted">Tempel teks data yang dikirim Claude, lalu tekan Impor.</p>
+    <p class="muted">Paste the data text from Claude, then tap Import.</p>
     <textarea id="imp" rows="5" style="width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font-size:14px"></textarea>
-    <button id="impBtn" style="margin-top:8px">Impor</button> <span class="muted" id="impMsg"></span>
+    <button id="impBtn" style="margin-top:8px">Import</button> <span class="muted" id="impMsg"></span>
   </div>
-  <div id="weeks"><p class="muted">Belum ada rekap untuk bulan ini.</p></div>
+  <div id="weeks"><p class="muted">No recaps for this month yet.</p></div>
 </section>
 
 </div><!-- app -->
@@ -185,26 +185,26 @@ form.card{margin-top:16px}
 
 <script>
 {
-const STREAMS=[["digital","Produk digital"],["toa","Pendidikan digital"],["remote","Remote"],["brand","Kolaborasi brand"],["yh","Yalla Hajj"],["other","Lainnya"]];
-const BN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const STREAMS=[["digital","Digital products"],["toa","Digital education"],["remote","Remote"],["brand","Brand collaborations"],["yh","Yalla Hajj"],["other","Other"]];
+const BN=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const $=i=>document.getElementById(i);
 const rp=n=>"Rp"+Math.round(n||0).toLocaleString("id-ID");
-const short=n=>n>=1e6?"Rp"+(n/1e6).toLocaleString("id-ID",{maximumFractionDigits:2})+" jt":rp(n);
+const short=n=>n>=1e6?"Rp"+(n/1e6).toLocaleString("id-ID",{maximumFractionDigits:2})+"M":rp(n);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const mName=m=>{const [y,mm]=m.split("-");return BN[+mm-1]+" "+y};
-const fmtD=s=>{const [y,m,d]=s.split("-");return (+d)+" "+BN[+m-1].slice(0,3)};
+const fmtD=s=>{const [y,m,d]=s.split("-");return BN[+m-1].slice(0,3)+" "+(+d)};
 let weeks=[],target=35000000,editId=null,PIN="",cur=today().slice(0,7);
 
 
 async function api(method,body){
   const r=await fetch("/api/income",{method,headers:{"x-pin":PIN,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
   const j=await r.json().catch(()=>({}));
-  if(r.status===401)throw "PIN salah.";
-  if(r.status===429)throw "Terlalu banyak percobaan. Coba lagi 15 menit lagi.";
-  if(r.status===503)throw "Penyimpanan website belum aktif.";
-  if(r.status===400&&j.weak)throw "PIN baru minimal 8 karakter, campuran huruf dan angka.";
-  if(!r.ok||!j.ok)throw "Gagal tersambung. Coba lagi.";
+  if(r.status===401)throw "Wrong PIN.";
+  if(r.status===429)throw "Too many attempts. Try again in 15 minutes.";
+  if(r.status===503)throw "Website storage is not active.";
+  if(r.status===400&&j.weak)throw "New PIN needs at least 8 characters, mixing letters and numbers.";
+  if(!r.ok||!j.ok)throw "Could not connect. Try again.";
   return j;
 }
 async function load(){
@@ -223,28 +223,28 @@ function render(){
   $("month").innerHTML=ms.map(m=>`<option value="${m}"${m===cur?" selected":""}>${mName(m)}</option>`).join("");
   const list=weeks.filter(w=>w.month===cur).sort((a,b)=>a.start<b.start?-1:1);
   const tot=list.reduce((a,w)=>a+income(w),0);
-  $("hLabel").textContent="Uang masuk "+mName(cur);
+  $("hLabel").textContent="Income, "+mName(cur);
   $("hTotal").textContent=rp(tot);
-  $("hSub").textContent=list.length?`Dari ${list.length} rekap, ${fmtD(list[0].start)} sampai ${fmtD(list[list.length-1].end)}`:"Belum ada rekap bulan ini";
+  $("hSub").textContent=list.length?`From ${list.length} recaps, ${fmtD(list[0].start)} to ${fmtD(list[list.length-1].end)}`:"No recaps this month yet";
   const parts=STREAMS.map(([k,l])=>[l,sum(list,k)]).filter(p=>p[1]>0).sort((a,b)=>b[1]-a[1]);
   $("cStreams").textContent=parts.length;
   $("cBills").textContent=short(sum(list,"bills"));
   $("cSave").textContent=short(sum(list,"savings"));
-  $("mix").innerHTML=parts.length?parts.map(([l,v])=>{const p=tot?v/tot*100:0;return `<div class="row"><div class="t"><span>${esc(l)}</span><span>${short(v)} · ${p.toFixed(0)}%</span></div><div class="bar"><i class="${p>50?"over":""}" style="width:${p}%"></i></div></div>`}).join(""):'<p class="note">Isi rekap minggu untuk melihat porsinya.</p>';
+  $("mix").innerHTML=parts.length?parts.map(([l,v])=>{const p=tot?v/tot*100:0;return `<div class="row"><div class="t"><span>${esc(l)}</span><span>${short(v)} · ${p.toFixed(0)}%</span></div><div class="bar"><i class="${p>50?"over":""}" style="width:${p}%"></i></div></div>`}).join(""):'<p class="note">Add a weekly recap to see the mix.</p>';
   const top=parts[0];
-  $("mixNote").textContent=!top?"":(top[1]/tot>.5?`${top[0]} masih lebih dari setengah total. Target: tidak ada satu sumber pun di atas 50%.`:"Seimbang: tidak ada satu sumber pun di atas 50%.");
+  $("mixNote").textContent=!top?"":(top[1]/tot>.5?`${top[0]} is still more than half of the total. Goal: no single stream above 50%.`:"Balanced: no single stream above 50%.");
   const saved=sum(weeks,"savings"),gp=target?Math.min(100,saved/target*100):0;
   $("gPct").textContent=gp.toFixed(gp<10?1:0)+"%";
   $("gBar").style.width=gp+"%";
-  $("gText").textContent=`${rp(saved)} dari target ${rp(target)}. Kurang ${rp(Math.max(0,target-saved))}.`;
+  $("gText").textContent=`${rp(saved)} of ${rp(target)} target. ${rp(Math.max(0,target-saved))} to go.`;
   if(document.activeElement!==$("target"))$("target").value=target;
   const hm=months().slice(0,6),tots=hm.map(m=>weeks.filter(w=>w.month===m).reduce((a,w)=>a+income(w),0)),mx=Math.max(1,...tots);
   $("hist").innerHTML=hm.map((m,i)=>`<div class="r${m===cur?" cur":""}"><span>${BN[+m.split("-")[1]-1].slice(0,3)} ${m.slice(2,4)}</span><div class="b"><i style="width:${tots[i]/mx*100}%"></i></div><span class="v">${short(tots[i])}</span></div>`).join("");
-  $("weeks").innerHTML=list.length?list.map(w=>`<div class="wk"><div><div class="d">${fmtD(w.start)} – ${fmtD(w.end)}</div><div class="m">${esc(STREAMS.filter(([k])=>+w[k]).map(([k,l])=>l+" "+short(+w[k])).join(" · "))}${+w.bills?" · Bills "+short(+w.bills):""}${+w.savings?" · Tabungan "+short(+w.savings):""}${w.note?" · "+esc(w.note):""}</div></div><div class="x"><span class="amt">${short(income(w))}</span><button data-e="${esc(w.id)}">Edit</button><button data-d="${esc(w.id)}">Hapus</button></div></div>`).join(""):'<p class="muted">Belum ada rekap untuk bulan ini.</p>';
+  $("weeks").innerHTML=list.length?list.map(w=>`<div class="wk"><div><div class="d">${fmtD(w.start)} – ${fmtD(w.end)}</div><div class="m">${esc(STREAMS.filter(([k])=>+w[k]).map(([k,l])=>l+" "+short(+w[k])).join(" · "))}${+w.bills?" · Bills "+short(+w.bills):""}${+w.savings?" · Savings "+short(+w.savings):""}${w.note?" · "+esc(w.note):""}</div></div><div class="x"><span class="amt">${short(income(w))}</span><button data-e="${esc(w.id)}">Edit</button><button data-d="${esc(w.id)}">Delete</button></div></div>`).join(""):'<p class="muted">No recaps for this month yet.</p>';
 }
 
 const F=["start","end","digital","toa","remote","brand","yh","other","bills","savings","note"];
-function resetForm(){editId=null;F.forEach(k=>$(k).value="");$("fTitle").textContent="Tambah rekap minggu";$("submit").textContent="Simpan rekap";$("cancel").hidden=true}
+function resetForm(){editId=null;F.forEach(k=>$(k).value="");$("fTitle").textContent="Add weekly recap";$("submit").textContent="Save recap";$("cancel").hidden=true}
 
 $("month").addEventListener("change",e=>{cur=e.target.value;render()});
 $("share").addEventListener("change",e=>document.body.classList.toggle("share",e.target.checked));
@@ -252,20 +252,20 @@ $("cancel").addEventListener("click",resetForm);
 
 $("impOpen").addEventListener("click",()=>{$("impBox").hidden=!$("impBox").hidden});
 $("impBtn").addEventListener("click",async()=>{
-  let list;try{list=JSON.parse($("imp").value);if(!Array.isArray(list))throw 0}catch(e){$("impMsg").textContent="Format teks tidak dikenali.";return}
+  let list;try{list=JSON.parse($("imp").value);if(!Array.isArray(list))throw 0}catch(e){$("impMsg").textContent="Text format not recognized.";return}
   $("impBtn").disabled=true;let n=0;
   try{for(const d of list){if(d.target){await api("POST",{op:"target",v:d.target});continue}
     const id="w"+String(d.start).replace(/-/g,"")+"-i"+(n++);await api("POST",{op:"set",id,doc:d})}
-    await load();$("imp").value="";$("impMsg").textContent="Selesai, "+n+" rekap masuk."}
+    await load();$("imp").value="";$("impMsg").textContent="Done, "+n+" recaps imported."}
   catch(m){$("impMsg").textContent=m}
   $("impBtn").disabled=false;
 });
 let setup=false;
 $("masuk").addEventListener("click",async()=>{
-  const p=$("pin").value;$("gMsg").textContent="Memuat…";
+  const p=$("pin").value;$("gMsg").textContent="Loading…";
   try{
     if(setup){
-      if(p!==$("pin2").value)throw "PIN baru dan ulangannya belum sama.";
+      if(p!==$("pin2").value)throw "The two new PINs do not match.";
       PIN="";await api("POST",{op:"setup",admin:$("admin").value.trim().toUpperCase(),pin:p});
       setup=false;$("setupBox").hidden=true;
     }
@@ -278,21 +278,21 @@ $("pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("masuk").click()});
 $("form").addEventListener("submit",async e=>{
   e.preventDefault();
   const s=$("start").value,en=$("end").value;
-  if(!s||!en){$("fMsg").textContent="Isi tanggal dulu.";return}
+  if(!s||!en){$("fMsg").textContent="Fill in the dates first.";return}
   const id=editId||("w"+s.replace(/-/g,"")+"-"+Date.now().toString(36));
   const doc={start:s,end:en,note:$("note").value.trim()};
   ["digital","toa","remote","brand","yh","other","bills","savings"].forEach(k=>doc[k]=Math.max(0,+$(k).value||0));
   $("submit").disabled=true;
-  try{await api("POST",{op:"set",id,doc});cur=s.slice(0,7);resetForm();await load();$("fMsg").textContent="Tersimpan."}
+  try{await api("POST",{op:"set",id,doc});cur=s.slice(0,7);resetForm();await load();$("fMsg").textContent="Saved."}
   catch(m){$("fMsg").textContent=m}
   $("submit").disabled=false;
 });
 
 $("weeks").addEventListener("click",async e=>{
   const ed=e.target.dataset.e,dl=e.target.dataset.d;
-  if(ed){const w=weeks.find(x=>x.id===ed);if(!w)return;editId=ed;F.forEach(k=>$(k).value=w[k]||"");$("fTitle").textContent="Edit rekap";$("submit").textContent="Simpan perubahan";$("cancel").hidden=false;$("form").scrollIntoView({behavior:"smooth"})}
+  if(ed){const w=weeks.find(x=>x.id===ed);if(!w)return;editId=ed;F.forEach(k=>$(k).value=w[k]||"");$("fTitle").textContent="Edit recap";$("submit").textContent="Save changes";$("cancel").hidden=false;$("form").scrollIntoView({behavior:"smooth"})}
   if(dl){
-    if(e.target.textContent!=="Yakin hapus?"){e.target.textContent="Yakin hapus?";setTimeout(()=>{if(e.target.isConnected)e.target.textContent="Hapus"},4000);return}
+    if(e.target.textContent!=="Sure? Tap again"){e.target.textContent="Sure? Tap again";setTimeout(()=>{if(e.target.isConnected)e.target.textContent="Delete"},4000);return}
     try{await api("POST",{op:"del",id:dl});await load()}catch(m){$("status").textContent=m}
   }
 });
@@ -304,10 +304,10 @@ $("saveTarget").addEventListener("click",async()=>{
 
 
 fetch("/api/income?probe=1").then(r=>r.json()).then(j=>{
-  if(j.setup){setup=true;$("setupBox").hidden=false;$("gTitle").textContent="Buat PIN baru";$("gInfo").textContent="Sekali ini saja: masukkan PIN admin VIP, lalu buat PIN baru minimal 8 karakter (huruf dan angka). Simpan PIN ini sendiri.";$("pin").placeholder="PIN baru";$("masuk").textContent="Buat PIN dan masuk";return}
+  if(j.setup){setup=true;$("setupBox").hidden=false;$("gTitle").textContent="Create a new PIN";$("gInfo").textContent="One time only: enter the VIP admin PIN, then create a new PIN of at least 8 characters (letters and numbers). Keep it to yourself.";$("pin").placeholder="New PIN";$("masuk").textContent="Create PIN and sign in";return}
   let p="";try{p=sessionStorage.getItem("incomeSan")||""}catch(e){}
   if(p){PIN=p;load().catch(()=>{try{sessionStorage.removeItem("incomeSan")}catch(e){}})}
-}).catch(()=>{$("gMsg").textContent="Gagal tersambung ke website."});
+}).catch(()=>{$("gMsg").textContent="Could not reach the website."});
 }
 </script>
 </body>
