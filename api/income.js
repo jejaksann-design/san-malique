@@ -8,7 +8,7 @@ const ADMIN_HASH = 'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a2
 const KEY = 'sm:income';
 const SET = 'sm:income:settings';
 const AUTH = 'sm:income:auth';
-const NUMS = ['digital', 'toa', 'remote', 'brand', 'yh', 'other', 'bills', 'savings'];
+const NUMS = ['digital', 'toa', 'remote', 'brand', 'yh', 'other', 'bills', 'savings', 'team', 'food', 'care', 'subs', 'spend'];
 
 function clean(v, max) { return String(v == null ? '' : v).slice(0, max || 300); }
 const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s);

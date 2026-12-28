@@ -130,6 +130,19 @@ body.locked #app{display:none}body:not(.locked) #gate{display:none}
 </div>
 
 <style>
+.spend .r{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.spend .r:first-of-type{border-top:0}
+.spend .tot{font-size:28px;font-weight:800;margin:4px 0 10px}
+.spend .left{color:var(--acc);font-weight:800}
+</style>
+<section class="card spend priv" style="margin-top:16px">
+  <h2 id="spTitle">Spending</h2>
+  <div class="tot" id="spTot">Rp0</div>
+  <div id="spRows"></div>
+  <div class="r"><span>Left after bills and spending</span><span class="left" id="spLeft">Rp0</span></div>
+</section>
+
+<style>
 form.card{margin-top:16px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .f label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
@@ -150,6 +163,12 @@ form.card{margin-top:16px}
     <div class="f"><label for="other">Other</label><input id="other" type="number" inputmode="numeric" min="0" placeholder="0"></div>
     <div class="f"><label for="bills">Bills paid</label><input id="bills" type="number" inputmode="numeric" min="0" placeholder="0"></div>
     <div class="f"><label for="savings">Added to slow living fund</label><input id="savings" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+    <div class="f wide"><label style="font-size:15px;color:var(--ink)">Spending this week</label></div>
+    <div class="f"><label for="team">TOA team pay</label><input id="team" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+    <div class="f"><label for="food">Food & snacks</label><input id="food" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+    <div class="f"><label for="care">Skincare & body care</label><input id="care" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+    <div class="f"><label for="subs">Apps & subscriptions</label><input id="subs" type="number" inputmode="numeric" min="0" placeholder="0"></div>
+    <div class="f"><label for="spend">Other spending</label><input id="spend" type="number" inputmode="numeric" min="0" placeholder="0"></div>
     <div class="f wide"><label for="note">Note</label><input id="note" type="text" placeholder="e.g. payment still pending"></div>
   </div>
   <div class="acts">
@@ -235,6 +254,12 @@ function render(){
   $("mixTitle").textContent="Income mix, "+mName(cur);
   const top=parts[0];
   $("mixNote").textContent=!top?"":(top[1]/tot>.5?`${top[0]} is still more than half of the total. Goal: no single stream above 50%.`:"Balanced: no single stream above 50%.");
+  const SP=[["team","TOA team pay"],["food","Food & snacks"],["care","Skincare & body care"],["subs","Apps & subscriptions"],["spend","Other spending"]];
+  const spT=SP.reduce((a,[k])=>a+sum(list,k),0);
+  $("spTitle").textContent="Spending, "+mName(cur);
+  $("spTot").textContent=rp(spT);
+  $("spRows").innerHTML=SP.map(([k,l])=>`<div class="r"><span>${l}</span><span>${rp(sum(list,k))}</span></div>`).join("");
+  $("spLeft").textContent=rp(tot-spT-sum(list,"bills"));
   const saved=sum(weeks,"savings"),gp=target?Math.min(100,saved/target*100):0;
   $("gPct").textContent=gp.toFixed(gp<10?1:0)+"%";
   $("gBar").style.width=gp+"%";
@@ -245,7 +270,7 @@ function render(){
   $("weeks").innerHTML=list.length?list.map(w=>`<div class="wk"><div><div class="d">${fmtD(w.start)} – ${fmtD(w.end)}</div><div class="m">${esc(STREAMS.filter(([k])=>+w[k]).map(([k,l])=>l+" "+short(+w[k])).join(" · "))}${+w.bills?" · Bills "+short(+w.bills):""}${+w.savings?" · Savings "+short(+w.savings):""}${w.note?" · "+esc(w.note):""}</div></div><div class="x"><span class="amt">${short(income(w))}</span><button data-e="${esc(w.id)}">Edit</button><button data-d="${esc(w.id)}">Delete</button></div></div>`).join(""):'<p class="muted">No recaps for this month yet.</p>';
 }
 
-const F=["start","end","digital","toa","remote","brand","yh","other","bills","savings","note"];
+const F=["start","end","digital","toa","remote","brand","yh","other","bills","savings","team","food","care","subs","spend","note"];
 function resetForm(){editId=null;F.forEach(k=>$(k).value="");$("fTitle").textContent="Add weekly recap";$("submit").textContent="Save recap";$("cancel").hidden=true}
 
 $("month").addEventListener("change",e=>{cur=e.target.value;render()});
@@ -283,7 +308,7 @@ $("form").addEventListener("submit",async e=>{
   if(!s||!en){$("fMsg").textContent="Fill in the dates first.";return}
   const id=editId||("w"+s.replace(/-/g,"")+"-"+Date.now().toString(36));
   const doc={start:s,end:en,note:$("note").value.trim()};
-  ["digital","toa","remote","brand","yh","other","bills","savings"].forEach(k=>doc[k]=Math.max(0,+$(k).value||0));
+  ["digital","toa","remote","brand","yh","other","bills","savings","team","food","care","subs","spend"].forEach(k=>doc[k]=Math.max(0,+$(k).value||0));
   $("submit").disabled=true;
   try{await api("POST",{op:"set",id,doc});cur=s.slice(0,7);resetForm();await load();$("fMsg").textContent="Saved."}
   catch(m){$("fMsg").textContent=m}
