@@ -91,7 +91,7 @@ body.locked #app{display:none}body:not(.locked) #gate{display:none}
     </div>
   </div>
   <div class="mix">
-    <h2>Income mix</h2>
+    <h2 id="mixTitle">Income mix</h2>
     <div id="mix"></div>
     <div class="note" id="mixNote"></div>
   </div>
@@ -223,14 +223,16 @@ function render(){
   $("month").innerHTML=ms.map(m=>`<option value="${m}"${m===cur?" selected":""}>${mName(m)}</option>`).join("");
   const list=weeks.filter(w=>w.month===cur).sort((a,b)=>a.start<b.start?-1:1);
   const tot=list.reduce((a,w)=>a+income(w),0);
-  $("hLabel").textContent="Income, "+mName(cur);
-  $("hTotal").textContent=rp(tot);
-  $("hSub").textContent=list.length?`From ${list.length} recaps, ${fmtD(list[0].start)} to ${fmtD(list[list.length-1].end)}`:"No recaps this month yet";
+  const all=weeks.reduce((a,w)=>a+income(w),0);
+  $("hLabel").textContent="Total income, all time";
+  $("hTotal").textContent=rp(all);
+  $("hSub").textContent=mName(cur)+": "+rp(tot)+(list.length?` from ${list.length} recaps`:"");
   const parts=STREAMS.map(([k,l])=>[l,sum(list,k)]).filter(p=>p[1]>0).sort((a,b)=>b[1]-a[1]);
   $("cStreams").textContent=parts.length;
   $("cBills").textContent=short(sum(list,"bills"));
   $("cSave").textContent=short(sum(list,"savings"));
   $("mix").innerHTML=parts.length?parts.map(([l,v])=>{const p=tot?v/tot*100:0;return `<div class="row"><div class="t"><span>${esc(l)}</span><span>${short(v)} · ${p.toFixed(0)}%</span></div><div class="bar"><i class="${p>50?"over":""}" style="width:${p}%"></i></div></div>`}).join(""):'<p class="note">Add a weekly recap to see the mix.</p>';
+  $("mixTitle").textContent="Income mix, "+mName(cur);
   const top=parts[0];
   $("mixNote").textContent=!top?"":(top[1]/tot>.5?`${top[0]} is still more than half of the total. Goal: no single stream above 50%.`:"Balanced: no single stream above 50%.");
   const saved=sum(weeks,"savings"),gp=target?Math.min(100,saved/target*100):0;
