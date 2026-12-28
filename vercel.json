@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/vip-mentoring.html", "destination": "/live-session-vip.html" },
+    { "source": "/vip-mentoring", "destination": "/live-session-vip.html" }
+  ]
+}
