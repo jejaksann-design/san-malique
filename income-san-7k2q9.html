@@ -39,6 +39,7 @@ button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
   <div class="ctl">
     <select id="month" aria-label="Choose month"></select>
     <label class="tog"><input type="checkbox" id="share"> Share mode</label>
+    <button id="copySum" class="priv">Copy summary</button>
   </div>
 </header>
 <p id="status" class="muted"></p>
@@ -286,6 +287,14 @@ $("impBtn").addEventListener("click",async()=>{
     await load();$("imp").value="";$("impMsg").textContent="Done, "+n+" recaps imported."}
   catch(m){$("impMsg").textContent=m}
   $("impBtn").disabled=false;
+});
+$("copySum").addEventListener("click",async()=>{
+  const list=weeks.filter(w=>w.month===cur).sort((a,b)=>a.start<b.start?-1:1);
+  const L=["Income San, "+mName(cur)];
+  list.forEach(w=>{const parts=[...STREAMS,["bills","Bills"],["savings","Savings"],["team","TOA team"],["food","Food"],["care","Skincare/body care"],["subs","Apps"],["spend","Other spending"]].filter(([k])=>+w[k]).map(([k,l])=>l+" "+rp(+w[k]));L.push(fmtD(w.start)+" – "+fmtD(w.end)+": "+parts.join(", ")+(w.note?" ("+w.note+")":""))});
+  const tot=list.reduce((a,w)=>a+income(w),0);L.push("Total income this month: "+rp(tot));L.push("Total income all time: "+rp(weeks.reduce((a,w)=>a+income(w),0)));L.push("Slow living fund: "+rp(sum(weeks,"savings"))+" of "+rp(target));
+  try{await navigator.clipboard.writeText(L.join("\n"));$("copySum").textContent="Copied"}catch(e){$("copySum").textContent="Copy failed"}
+  setTimeout(()=>{$("copySum").textContent="Copy summary"},2500);
 });
 let setup=false;
 $("masuk").addEventListener("click",async()=>{
